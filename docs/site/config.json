@@ -1,0 +1,10 @@
+{
+  "name": "WebStudio",
+  "tagline": "Mirror a website, inspect it live, and hand someone a folder that runs offline with no dependencies.",
+  "description": "A self-hostable studio for capturing complete websites \u2014 including JavaScript-rendered single-page apps and password-protected dashboards \u2014 then browsing the capture, auditing what was fetched, and exporting it as a standalone bundle.",
+  "repo": "chaudharyvivek1/web-studio",
+  "accent": "#38bdf8",
+  "language": "TypeScript",
+  "maxDepth": 2,
+  "maxPages": 80
+}

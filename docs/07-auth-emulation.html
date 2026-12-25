@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Auth emulation — cloning the login and sign-up journey · WebStudio</title>
+<meta name="description" content="A self-hostable studio for capturing complete websites — including JavaScript-rendered single-page apps and password-protected dashboards — then browsing the capture, auditing what was fetched, and exporting it as a standalone bundle." />
+<link rel="stylesheet" href="site/site.css" />
+<script>try{var t=localStorage.getItem('docs-theme');document.documentElement.dataset.theme=(t==='light'||(!t&&matchMedia('(prefers-color-scheme: light)').matches))?'light':'dark';}catch(e){}</script>
+</head>
+<body data-page="07-auth-emulation">
+<header class="top">
+  <a class="brand" href="index.html"><span class="dot"></span>WebStudio</a>
+  <span class="tagline">Mirror a website, inspect it live, and hand someone a folder that runs offline with no dependencies.</span>
+  <input id="q" type="search" placeholder="Filter pages…" aria-label="Filter pages" />
+  <a class="gh" href="https://github.com/chaudharyvivek1/web-studio" target="_blank" rel="noreferrer">GitHub ↗</a>
+  <button id="theme" type="button" aria-label="Toggle light and dark theme">◐</button>
+</header>
+<div class="layout">
+  <nav class="side" id="side"><div class="group" data-group="Home">
+  <p class="group-title">Home</p>
+  <ul><li><a href="docs-index.html" data-slug="docs-index">All pages</a></li><li><a href="index.html" data-slug="index">WebStudio</a></li></ul>
+</div>
+<div class="group" data-group="docs">
+  <p class="group-title">Docs</p>
+  <ul><li><a href="01-architecture.html" data-slug="01-architecture">Architecture</a></li><li><a href="02-crawl-lifecycle.html" data-slug="02-crawl-lifecycle">The crawl lifecycle</a></li><li><a href="03-data-model.html" data-slug="03-data-model">Data model</a></li><li><a href="04-security.html" data-slug="04-security">Security model</a></li><li><a href="05-recreation-guide.html" data-slug="05-recreation-guide">Recreation guide</a></li><li><a href="06-project-structure.html" data-slug="06-project-structure">Project structure</a></li><li><a href="07-auth-emulation.html" data-slug="07-auth-emulation">Auth emulation — cloning the login and sign-up journey</a></li><li><a href="08-endpoint-discovery.html" data-slug="08-endpoint-discovery">Endpoint discovery</a></li><li><a href="09-agent-build-guide.html" data-slug="09-agent-build-guide">Build guide for an AI agent</a></li><li><a href="10-troubleshooting.html" data-slug="10-troubleshooting">Troubleshooting</a></li><li><a href="11-live-proxy.html" data-slug="11-live-proxy">Live proxy — rendering the real site</a></li><li><a href="12-deployment.html" data-slug="12-deployment">Deployment</a></li><li><a href="readme.html" data-slug="readme">WebStudio documentation</a></li></ul>
+</div>
+<div class="group" data-group="api">
+  <p class="group-title">api</p>
+  <ul><li><a href="api-01-post-api-mirror.html" data-slug="api-01-post-api-mirror">POST /api/mirror</a></li><li><a href="api-02-get-api-mirror-id-progress.html" data-slug="api-02-get-api-mirror-id-progress">GET /api/mirror/[id]/progress</a></li><li><a href="api-03-get-api-mirror-id-overview.html" data-slug="api-03-get-api-mirror-id-overview">GET /api/mirror/[id]/overview</a></li><li><a href="api-04-get-api-mirror-id-assets.html" data-slug="api-04-get-api-mirror-id-assets">GET /api/mirror/[id]/assets</a></li><li><a href="api-05-get-api-mirror-id-files.html" data-slug="api-05-get-api-mirror-id-files">GET /api/mirror/[id]/files</a></li><li><a href="api-06-get-api-mirror-id-logs.html" data-slug="api-06-get-api-mirror-id-logs">GET /api/mirror/[id]/logs</a></li><li><a href="api-07-get-api-mirror-id-manifest.html" data-slug="api-07-get-api-mirror-id-manifest">GET /api/mirror/[id]/manifest</a></li><li><a href="api-08-get-api-mirror-id-network.html" data-slug="api-08-get-api-mirror-id-network">GET /api/mirror/[id]/network</a></li><li><a href="api-09-get-api-mirror-id-health.html" data-slug="api-09-get-api-mirror-id-health">GET /api/mirror/[id]/health</a></li><li><a href="api-10-get-api-mirror-id-preview-path.html" data-slug="api-10-get-api-mirror-id-preview-path">GET /api/mirror/[id]/preview/[[...path]]</a></li><li><a href="api-11-post-api-mirror-id-pause.html" data-slug="api-11-post-api-mirror-id-pause">POST /api/mirror/[id]/pause</a></li><li><a href="api-12-post-api-mirror-id-resume.html" data-slug="api-12-post-api-mirror-id-resume">POST /api/mirror/[id]/resume</a></li><li><a href="api-13-post-api-mirror-id-cancel.html" data-slug="api-13-post-api-mirror-id-cancel">POST /api/mirror/[id]/cancel</a></li><li><a href="api-14-post-api-mirror-id-retry.html" data-slug="api-14-post-api-mirror-id-retry">POST /api/mirror/[id]/retry</a></li><li><a href="api-15-post-api-mirror-id-auth-login.html" data-slug="api-15-post-api-mirror-id-auth-login">POST /api/mirror/[id]/auth-login</a></li><li><a href="api-16-get-api-download-id.html" data-slug="api-16-get-api-download-id">GET /api/download/[id]</a></li><li><a href="api-17-post-api-mirror-auth.html" data-slug="api-17-post-api-mirror-auth">POST /api/mirror/auth</a></li><li><a href="api-18-post-api-auth-login.html" data-slug="api-18-post-api-auth-login">POST /api/auth/login</a></li><li><a href="api-19-api-auth-session.html" data-slug="api-19-api-auth-session">GET /api/auth/session · POST /api/auth/session</a></li><li><a href="api-20-api-auth-nextauth.html" data-slug="api-20-api-auth-nextauth">GET|POST /api/auth/[...nextauth]</a></li><li><a href="api-21-api-auth-profiles.html" data-slug="api-21-api-auth-profiles">GET /api/auth/profiles · POST /api/auth/profiles</a></li><li><a href="api-22-delete-api-auth-profiles-id.html" data-slug="api-22-delete-api-auth-profiles-id">DELETE /api/auth/profiles/[id]</a></li><li><a href="api-23-get-api-github-stars.html" data-slug="api-23-get-api-github-stars">GET /api/github-stars</a></li><li><a href="api-24-middleware-asset-rewrite.html" data-slug="api-24-middleware-asset-rewrite">middleware.ts — asset rewrite middleware</a></li><li><a href="api-25-get-api-mirror-id-auth-flow.html" data-slug="api-25-get-api-mirror-id-auth-flow">GET /api/mirror/[id]/auth-flow</a></li><li><a href="api-26-get-api-mirror-id-endpoints.html" data-slug="api-26-get-api-mirror-id-endpoints">GET /api/mirror/[id]/endpoints</a></li><li><a href="api-27-get-api-mirror-id-live-path.html" data-slug="api-27-get-api-mirror-id-live-path">GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS /api/mirror/[id]/live/[[...path]]</a></li><li><a href="api-28-post-api-auth-access.html" data-slug="api-28-post-api-auth-access">GET|POST|DELETE /api/auth/access</a></li><li><a href="api.html" data-slug="api">API reference</a></li></ul>
+</div></nav>
+  <main class="content">
+    <p class="crumbs"><a href="index.html">WebStudio</a> / docs</p>
+<article class="md"><h1>Auth emulation — cloning the login and sign-up journey</h1>
+<h2>The problem this solves</h2>
+<p>A mirror of a password-protected site used to stop at the door. The login form
+was captured, so it rendered — but pressing <em>Sign in</em> did nothing, because the
+<code>POST</code> went to an origin that no longer exists. Everything behind the wall was
+either missing or reachable only by hand-editing <code>localStorage</code>.</p>
+<p>Auth emulation closes that gap: the visitor lands on the mirrored site, can
+<strong>create an account or sign in on the offline copy itself</strong>, and is then taken
+into the authenticated area of the mirror — its pages, its layout, its client
+routes.</p>
+<p>It is a replay layer, not an authentication system. Read
+<a href="#limits-and-non-goals">Limits and non-goals</a> before relying on it.</p>
+<h2>Three phases</h2>
+<pre><code>detect  →  inject  →  replay
+lib/authflow/detect.ts   preview route   lib/authflow/runtime.ts
+</code></pre>
+<h3>1. Detect — <code>lib/authflow/detect.ts</code></h3>
+<p>Scans the captured HTML for password forms and classifies them.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>signal</th>
+<th>effect on classification</th>
+<th>confidence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>two or more password inputs</td>
+<td><code>signup</code> (password + confirmation)</td>
+<td>0.90</td>
+</tr>
+<tr>
+<td>form or path contains <code>sign up / register / create account / join</code></td>
+<td><code>signup</code></td>
+<td>0.80</td>
+</tr>
+<tr>
+<td>form or path contains <code>login / sign in / auth</code></td>
+<td><code>login</code></td>
+<td>0.80</td>
+</tr>
+<tr>
+<td>path matches an auth route but no keyword</td>
+<td><code>login</code></td>
+<td>0.60</td>
+</tr>
+<tr>
+<td>password form with no keyword at all</td>
+<td><code>unknown</code></td>
+<td>0.30</td>
+</tr>
+<tr>
+<td>a <code>name</code> / <code>first</code> field next to a password</td>
+<td>promotes <code>login</code> → <code>signup</code></td>
+<td>+0.10</td>
+</tr>
+<tr>
+<td>page mentions forgot / reset / recover</td>
+<td><code>reset</code></td>
+<td>0.70</td>
+</tr>
+</tbody></table></div>
+<p>For each form it records the method, the action, and every input
+(<code>name</code>, <code>type</code>, <code>placeholder</code>, <code>required</code>).</p>
+<p>It then derives three more things from the captured JavaScript and HTML:</p>
+<ul>
+<li><strong>Session contract</strong> — cookie names assigned via <code>document.cookie = &quot;x=…&quot;</code>
+plus quoted identifiers containing <code>session|token|jwt|auth|credential</code>, and
+<code>localStorage</code> keys passed to <code>setItem</code>/<code>getItem</code>.</li>
+<li><strong>Auth endpoints</strong> — string literals matching <code>/api/…</code>, <code>/auth/…</code>, <code>/v1/…</code>.</li>
+<li><strong>Entry page</strong> — the most plausible post-login page, preferring
+<code>dashboard</code>, <code>home</code>, <code>app</code>, <code>admin</code>, <code>account</code>, <code>settings</code>, then
+<code>index.html</code>.</li>
+</ul>
+<p>The whole object is cached to <code>auth-flow.json</code> in the job directory so the
+preview route and the studio read the same thing, including across restarts.</p>
+<h3>2. Inject — the preview route</h3>
+<p><code>app/api/mirror/[id]/preview/[[...path]]/route.ts</code> calls <code>loadAuthFlow()</code>
+(memoised per job, seeded from <code>auth-flow.json</code>) and, when <code>hasAuth</code> is true,
+injects the runtime script into every HTML response.</p>
+<p><strong>Injection order is load-bearing.</strong> Each <code>&lt;head&gt;</code> replacement inserts its
+script immediately after the opening tag, so the <em>last</em> replacement ends up
+<em>first</em> in the document. The auth runtime is therefore injected <em>after</em> the
+legacy hydration script&#39;s replacement, which places it earlier in <code>&lt;head&gt;</code> and
+lets it register its <code>submit</code> listener first. It then calls
+<code>stopImmediatePropagation()</code>, so the legacy handler never also fires. Inject the
+runtime on the wrong side of that line and both handlers run, producing two
+redirects.</p>
+<h3>3. Replay — <code>lib/authflow/runtime.ts</code></h3>
+<p><code>buildAuthRuntimeScript(config, loginPage)</code> returns a self-contained IIFE. It
+must stay ES5 with single quotes and no template literals, because it is
+embedded verbatim inside a <code>String.raw</code> template — one backtick in the payload
+corrupts the generated script. <code>__CONFIG__</code> is the single substitution point.</p>
+<p>What it does on the page:</p>
+<ol>
+<li><strong>Account store</strong> — users live in
+<code>localStorage[&#39;webstudio.auth.users.&lt;jobId&gt;&#39;]</code> as
+<code>{ &quot;&lt;email&gt;&quot;: { h, email, at } }</code>, where <code>h</code> is a non-cryptographic digest.</li>
+<li><strong>Session guard</strong> — on <code>DOMContentLoaded</code>, if
+<code>localStorage[&#39;webstudio.auth.session.&lt;jobId&gt;&#39;]</code> is absent, it clears the
+session the legacy script seeded. Without this the site would appear already
+logged in and the visitor would never see the login form.</li>
+<li><strong>Submit interception</strong> (capture phase, <code>stopImmediatePropagation</code>) — reads
+the email and password fields, decides sign-up vs sign-in from the form
+shape, then:<ul>
+<li><strong>sign up</strong> → create the account (or sign in if it already exists);</li>
+<li><strong>sign in</strong> → verify the digest, or auto-enrol when <code>autoEnrol</code> is on and
+the email is unknown;</li>
+<li>a wrong password shows an error toast and <strong>does not</strong> create a session.</li>
+</ul>
+</li>
+<li><strong>Session establishment</strong> — writes every detected cookie name and
+<code>localStorage</code> key, plus the internal session record.</li>
+<li><strong>Hand-off</strong> — posts <code>{type:&#39;webstudio:auth&#39;, id, email, mode}</code> to the
+parent frame, then navigates to <code>entryPage</code> after ~420 ms.</li>
+<li><strong>Public surface</strong> — exposes <code>window.WebStudioAuth</code> with
+<code>session()</code>, <code>users()</code> and <code>signOut()</code> so the studio (or a console) can
+inspect and reset the offline state.</li>
+</ol>
+<h2>Data written into the browser</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>key</th>
+<th>contents</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>localStorage[&#39;webstudio.auth.users.&lt;jobId&gt;&#39;]</code></td>
+<td>the offline account table</td>
+</tr>
+<tr>
+<td><code>localStorage[&#39;webstudio.auth.session.&lt;jobId&gt;&#39;]</code></td>
+<td><code>{ email, name, at }</code></td>
+</tr>
+<tr>
+<td>each detected cookie name</td>
+<td><code>webstudio_offline_session</code></td>
+</tr>
+<tr>
+<td>each detected <code>localStorage</code> key</td>
+<td>an identity object, or the token string for keys matching `token</td>
+</tr>
+</tbody></table></div>
+<p>Namespacing by job id means two mirrors on the same studio origin never share
+accounts.</p>
+<h2>Manual login before capture</h2>
+<p>The other half of the auth story runs <em>before</em> a capture exists. Many sites sit
+behind 2FA, SSO or a captcha that no automated login can clear. For those, the
+landing page offers <strong>Sign in first</strong> next to the URL field:</p>
+<ol>
+<li><code>POST /api/auth/login {action:&quot;start&quot;, url}</code> launches a real Chromium window
+at the target.</li>
+<li>The UI polls <code>{action:&quot;status&quot;, sessionId}</code> every 2 seconds while you sign in.
+The window stays open until you confirm — you can handle a second factor, a
+magic link or an OAuth redirect in it.</li>
+<li>Pressing <strong>I&#39;m signed in — start scan</strong> calls
+<code>{action:&quot;complete&quot;, sessionId, profileName}</code>, which snapshots the cookies and
+<code>localStorage</code> into a stored auth profile and closes the window.</li>
+<li>The profile id is passed straight to <code>POST /api/mirror</code> as <code>authProfileId</code>,
+so the capture begins immediately and runs authenticated.</li>
+</ol>
+<p>That last hop is why the crawl reaches the private area:
+<code>JobManager.createJob</code> loads <code>profile.storage_state</code> into the job, and the engine
+sets <code>forceBrowser = mode === &#39;browser&#39; || !!options.storageState</code> — the presence
+of a session forces the Playwright engine, which executes the app&#39;s JavaScript
+and therefore captures the rendered authenticated pages.</p>
+<p><strong>Headed mode matters.</strong> A manual login is only possible if a window can appear.
+<code>startManualLogin</code> uses headed mode whenever a desktop session exists
+(<code>win32</code> or <code>darwin</code> always; Linux needs <code>DISPLAY</code> or <code>WAYLAND_DISPLAY</code>).
+Set <code>WEBSTUDIO_LOGIN_HEADLESS=1</code> to force headless on a server — the status
+payload then reports <code>headless: true</code> and the dialog warns that signing in is
+impossible there rather than silently storing an unauthenticated session.</p>
+<h2>The studio surface</h2>
+<p><code>GET /api/mirror/[id]/auth-flow</code> returns the detection result; the <strong>Auth Flow</strong>
+tab renders it — forms, fields, confidence, signals, the post-login page, the
+session contract and the auth endpoints — with a direct link to open any
+captured form. Re-scanning uses <code>?refresh=true</code>.</p>
+<h2>Limits and non-goals</h2>
+<ul>
+<li><strong>Not security.</strong> Passwords are stored in <code>localStorage</code> behind a <code>djb2</code>-style
+hash. Anyone with devtools can read or forge them. It exists so a mirrored
+demo can be walked end to end.</li>
+<li><strong>Per browser, per device.</strong> Accounts do not sync, export or persist
+server-side, and clearing site data deletes them.</li>
+<li><strong>No server validation.</strong> Any client-side rule the original app enforced
+(email domain, password strength, captcha) is not reproduced.</li>
+<li><strong>Detection is heuristic.</strong> A login implemented as a Web Component with no
+<code>&lt;form&gt;</code>, or a site that authenticates via OAuth popup, will not be detected.
+The API then reports <code>hasAuth: false</code> and the preview falls back to the legacy
+hydration behaviour.</li>
+<li><strong>Only the journey is replayed.</strong> The mirrored app&#39;s own data calls still hit
+dead origins unless those responses were captured. See
+<a href="08-endpoint-discovery.html">08-endpoint-discovery.md</a> for what to replay next.</li>
+</ul>
+<h2>Extending it: replaying the data calls too</h2>
+<p>The natural next step, and how to do it safely:</p>
+<ol>
+<li>In the runtime, wrap <code>window.fetch</code> and <code>XMLHttpRequest</code>.</li>
+<li>Map <code>METHOD path</code> to a file under <code>api-cache/</code> in the mirror.</li>
+<li>Serve the captured JSON for a hit; pass through to the original (dead) URL
+otherwise so failures stay visible rather than silently faked.</li>
+</ol>
+<p>Keep the cache keyed on method + normalised path so <code>GET /api/users/42</code> and
+<code>GET /api/users/43</code> do not collide unless you deliberately collapse numeric
+segments.</p>
+<h2>Acceptance tests</h2>
+<p>Run these against a real mirror before trusting the feature.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>step</th>
+<th>expected</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><code>GET /api/mirror/&lt;id&gt;/auth-flow</code> on a site with a login form</td>
+<td><code>hasAuth: true</code>, at least one page with <code>kind: &quot;login&quot;</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>open the login page in the preview</td>
+<td>the form renders and no session exists (<code>window.WebStudioAuth.session()</code> is <code>null</code>)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>submit with a fresh email</td>
+<td>account appears in <code>WebStudioAuth.users()</code>, session set, redirect to <code>entryPage</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>sign out, sign in with the same password</td>
+<td>succeeds</td>
+</tr>
+<tr>
+<td>5</td>
+<td>sign in with a wrong password</td>
+<td>error toast, no session created</td>
+</tr>
+<tr>
+<td>6</td>
+<td>reload a page inside the app</td>
+<td>stays signed in (session record present)</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>GET /api/mirror/&lt;id&gt;/auth-flow</code> on a purely static site</td>
+<td><code>hasAuth: false</code>, a note explaining why</td>
+</tr>
+</tbody></table></div>
+</article>
+    <footer class="foot">
+      <a href="https://github.com/chaudharyvivek1/web-studio/blob/main/docs/07-auth-emulation.md">Edit docs/07-auth-emulation.md on GitHub</a>
+      <span>·</span>
+      <a href="https://github.com/chaudharyvivek1/web-studio/tree/main/docs">All docs in the repository</a>
+    </footer>
+  </main>
+</div>
+<script src="site/site.js" defer></script>
+</body>
+</html>

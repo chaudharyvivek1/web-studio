@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Security model · WebStudio</title>
+<meta name="description" content="A self-hostable studio for capturing complete websites — including JavaScript-rendered single-page apps and password-protected dashboards — then browsing the capture, auditing what was fetched, and exporting it as a standalone bundle." />
+<link rel="stylesheet" href="site/site.css" />
+<script>try{var t=localStorage.getItem('docs-theme');document.documentElement.dataset.theme=(t==='light'||(!t&&matchMedia('(prefers-color-scheme: light)').matches))?'light':'dark';}catch(e){}</script>
+</head>
+<body data-page="04-security">
+<header class="top">
+  <a class="brand" href="index.html"><span class="dot"></span>WebStudio</a>
+  <span class="tagline">Mirror a website, inspect it live, and hand someone a folder that runs offline with no dependencies.</span>
+  <input id="q" type="search" placeholder="Filter pages…" aria-label="Filter pages" />
+  <a class="gh" href="https://github.com/chaudharyvivek1/web-studio" target="_blank" rel="noreferrer">GitHub ↗</a>
+  <button id="theme" type="button" aria-label="Toggle light and dark theme">◐</button>
+</header>
+<div class="layout">
+  <nav class="side" id="side"><div class="group" data-group="Home">
+  <p class="group-title">Home</p>
+  <ul><li><a href="docs-index.html" data-slug="docs-index">All pages</a></li><li><a href="index.html" data-slug="index">WebStudio</a></li></ul>
+</div>
+<div class="group" data-group="docs">
+  <p class="group-title">Docs</p>
+  <ul><li><a href="01-architecture.html" data-slug="01-architecture">Architecture</a></li><li><a href="02-crawl-lifecycle.html" data-slug="02-crawl-lifecycle">The crawl lifecycle</a></li><li><a href="03-data-model.html" data-slug="03-data-model">Data model</a></li><li><a href="04-security.html" data-slug="04-security">Security model</a></li><li><a href="05-recreation-guide.html" data-slug="05-recreation-guide">Recreation guide</a></li><li><a href="06-project-structure.html" data-slug="06-project-structure">Project structure</a></li><li><a href="07-auth-emulation.html" data-slug="07-auth-emulation">Auth emulation — cloning the login and sign-up journey</a></li><li><a href="08-endpoint-discovery.html" data-slug="08-endpoint-discovery">Endpoint discovery</a></li><li><a href="09-agent-build-guide.html" data-slug="09-agent-build-guide">Build guide for an AI agent</a></li><li><a href="10-troubleshooting.html" data-slug="10-troubleshooting">Troubleshooting</a></li><li><a href="11-live-proxy.html" data-slug="11-live-proxy">Live proxy — rendering the real site</a></li><li><a href="12-deployment.html" data-slug="12-deployment">Deployment</a></li><li><a href="readme.html" data-slug="readme">WebStudio documentation</a></li></ul>
+</div>
+<div class="group" data-group="api">
+  <p class="group-title">api</p>
+  <ul><li><a href="api-01-post-api-mirror.html" data-slug="api-01-post-api-mirror">POST /api/mirror</a></li><li><a href="api-02-get-api-mirror-id-progress.html" data-slug="api-02-get-api-mirror-id-progress">GET /api/mirror/[id]/progress</a></li><li><a href="api-03-get-api-mirror-id-overview.html" data-slug="api-03-get-api-mirror-id-overview">GET /api/mirror/[id]/overview</a></li><li><a href="api-04-get-api-mirror-id-assets.html" data-slug="api-04-get-api-mirror-id-assets">GET /api/mirror/[id]/assets</a></li><li><a href="api-05-get-api-mirror-id-files.html" data-slug="api-05-get-api-mirror-id-files">GET /api/mirror/[id]/files</a></li><li><a href="api-06-get-api-mirror-id-logs.html" data-slug="api-06-get-api-mirror-id-logs">GET /api/mirror/[id]/logs</a></li><li><a href="api-07-get-api-mirror-id-manifest.html" data-slug="api-07-get-api-mirror-id-manifest">GET /api/mirror/[id]/manifest</a></li><li><a href="api-08-get-api-mirror-id-network.html" data-slug="api-08-get-api-mirror-id-network">GET /api/mirror/[id]/network</a></li><li><a href="api-09-get-api-mirror-id-health.html" data-slug="api-09-get-api-mirror-id-health">GET /api/mirror/[id]/health</a></li><li><a href="api-10-get-api-mirror-id-preview-path.html" data-slug="api-10-get-api-mirror-id-preview-path">GET /api/mirror/[id]/preview/[[...path]]</a></li><li><a href="api-11-post-api-mirror-id-pause.html" data-slug="api-11-post-api-mirror-id-pause">POST /api/mirror/[id]/pause</a></li><li><a href="api-12-post-api-mirror-id-resume.html" data-slug="api-12-post-api-mirror-id-resume">POST /api/mirror/[id]/resume</a></li><li><a href="api-13-post-api-mirror-id-cancel.html" data-slug="api-13-post-api-mirror-id-cancel">POST /api/mirror/[id]/cancel</a></li><li><a href="api-14-post-api-mirror-id-retry.html" data-slug="api-14-post-api-mirror-id-retry">POST /api/mirror/[id]/retry</a></li><li><a href="api-15-post-api-mirror-id-auth-login.html" data-slug="api-15-post-api-mirror-id-auth-login">POST /api/mirror/[id]/auth-login</a></li><li><a href="api-16-get-api-download-id.html" data-slug="api-16-get-api-download-id">GET /api/download/[id]</a></li><li><a href="api-17-post-api-mirror-auth.html" data-slug="api-17-post-api-mirror-auth">POST /api/mirror/auth</a></li><li><a href="api-18-post-api-auth-login.html" data-slug="api-18-post-api-auth-login">POST /api/auth/login</a></li><li><a href="api-19-api-auth-session.html" data-slug="api-19-api-auth-session">GET /api/auth/session · POST /api/auth/session</a></li><li><a href="api-20-api-auth-nextauth.html" data-slug="api-20-api-auth-nextauth">GET|POST /api/auth/[...nextauth]</a></li><li><a href="api-21-api-auth-profiles.html" data-slug="api-21-api-auth-profiles">GET /api/auth/profiles · POST /api/auth/profiles</a></li><li><a href="api-22-delete-api-auth-profiles-id.html" data-slug="api-22-delete-api-auth-profiles-id">DELETE /api/auth/profiles/[id]</a></li><li><a href="api-23-get-api-github-stars.html" data-slug="api-23-get-api-github-stars">GET /api/github-stars</a></li><li><a href="api-24-middleware-asset-rewrite.html" data-slug="api-24-middleware-asset-rewrite">middleware.ts — asset rewrite middleware</a></li><li><a href="api-25-get-api-mirror-id-auth-flow.html" data-slug="api-25-get-api-mirror-id-auth-flow">GET /api/mirror/[id]/auth-flow</a></li><li><a href="api-26-get-api-mirror-id-endpoints.html" data-slug="api-26-get-api-mirror-id-endpoints">GET /api/mirror/[id]/endpoints</a></li><li><a href="api-27-get-api-mirror-id-live-path.html" data-slug="api-27-get-api-mirror-id-live-path">GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS /api/mirror/[id]/live/[[...path]]</a></li><li><a href="api-28-post-api-auth-access.html" data-slug="api-28-post-api-auth-access">GET|POST|DELETE /api/auth/access</a></li><li><a href="api.html" data-slug="api">API reference</a></li></ul>
+</div></nav>
+  <main class="content">
+    <p class="crumbs"><a href="index.html">WebStudio</a> / docs</p>
+<article class="md"><h1>Security model</h1>
+<p>WebStudio fetches arbitrary URLs on behalf of a user, serves the results back,
+and can hold live third-party session cookies. That combination needs to be
+deliberately constrained.</p>
+<p>This document states what is defended, what changed in the hardening pass, and
+what is still open.</p>
+<hr>
+<h2>1. Access control</h2>
+<h3>Single-token gate</h3>
+<p>WebStudio has no user accounts — it is a single-tenant studio. The gate is one
+shared secret:</p>
+<pre><code>WEBSTUDIO_ACCESS_TOKEN  →  POST /api/auth/access { token }  →  Set-Cookie: webstudio_access
+</code></pre>
+<p>The cookie value is <code>v1.&lt;issuedAtMs&gt;.&lt;hmac&gt;</code>:</p>
+<ul>
+<li>HMAC-SHA256 over <code>v1.&lt;issuedAtMs&gt;</code> keyed by the token itself, computed with
+<strong>Web Crypto</strong> so the same module runs in Edge middleware and Node handlers;</li>
+<li><code>HttpOnly</code> — a script inside a mirrored preview page shares this origin and
+still cannot read the session;</li>
+<li><code>SameSite=Strict</code>;</li>
+<li><code>Secure</code> in production;</li>
+<li>valid for seven days, verified by age rather than server-side state.</li>
+</ul>
+<p><code>middleware.ts</code> enforces it for every path except <code>/login</code> and
+<code>/api/auth/access</code>. API calls get <code>401</code> JSON; page navigations get a redirect.</p>
+<h3>Three modes</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><code>WEBSTUDIO_ACCESS_TOKEN</code></th>
+<th><code>NODE_ENV</code></th>
+<th>mode</th>
+<th>behaviour</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>set (≥ 8 chars)</td>
+<td>any</td>
+<td><code>protected</code></td>
+<td>gate enforced</td>
+</tr>
+<tr>
+<td>unset</td>
+<td>development</td>
+<td><code>open</code></td>
+<td>everything allowed</td>
+</tr>
+<tr>
+<td>unset</td>
+<td>production</td>
+<td><code>misconfigured</code></td>
+<td><strong>503 with an explanation</strong></td>
+</tr>
+</tbody></table></div>
+<p>Production with no token fails closed. Set <code>WEBSTUDIO_ALLOW_OPEN=1</code> only if the
+instance genuinely is not reachable by anyone else.</p>
+<h3>What this closes</h3>
+<p>The previous gap was that every endpoint — job creation, preview, export,
+profile management — was world-readable, and a job id was the only secret. Job
+ids are short and time-derived, so they were guessable in bulk. Now the whole
+surface requires a session.</p>
+<hr>
+<h2>2. CSRF</h2>
+<p><code>middleware.ts</code> rejects any <code>POST</code>/<code>PUT</code>/<code>PATCH</code>/<code>DELETE</code> that a browser reports
+as cross-site:</p>
+<ul>
+<li><code>Sec-Fetch-Site: cross-site</code> → <code>403</code>;</li>
+<li>otherwise, if an <code>Origin</code> header is present, its host must equal the request
+<code>Host</code>.</li>
+</ul>
+<p>Requests with neither header — <code>curl</code>, server-to-server — are allowed, which is
+correct: CSRF is a browser-credential attack.</p>
+<p>This is the client-transparent half of CSRF defence: no token has to be threaded
+through every <code>fetch</code> call, and there is no per-form state to get out of sync.</p>
+<hr>
+<h2>3. SSRF and URL validation</h2>
+<p>Every route that accepts a URL runs the same sequence, in this order:</p>
+<ol>
+<li><code>validateURL()</code> — scheme must be HTTP(S), host well-formed, length capped.</li>
+<li>Hostname blocklist — <code>localhost</code>, <code>127/8</code>, <code>10/8</code>, <code>172.16/12</code>, <code>192.168/16</code>,
+<code>0.0.0.0</code>, <code>[::1]</code>.</li>
+<li><code>dnsGuard()</code> — resolves the name and rejects any address that is loopback,
+private or link-local. This is the DNS-rebinding defence.</li>
+<li><code>redirectGuard()</code> — every redirect hop is re-validated, so an allowed host
+cannot bounce the crawler into a private network.</li>
+<li>Per-IP token bucket, plus a global cap of 50 concurrent jobs with a 20-second
+stale sweep so crashed jobs cannot leak slots.</li>
+</ol>
+<p><strong>Fixed:</strong> <code>POST /api/mirror/auth</code> previously skipped all of this and accepted any
+<code>loginUrl</code>, which made it the easiest SSRF entry point in the application. It now
+runs steps 1–3 and the rate limiter exactly as <code>POST /api/mirror</code> does.</p>
+<p><strong>Also new:</strong> <code>GET /api/mirror/[id]/live/[[...path]]</code> re-checks the target host
+against the blocklist and the DNS guard on <strong>every</strong> request, follows redirects
+manually, re-validates each <code>Location</code>, and caps responses at 25 MB.</p>
+<hr>
+<h2>4. Preview and live-proxy content</h2>
+<p>The preview serves captured HTML with the target&#39;s own scripts intact — that is
+the point, and it means those scripts run on this origin.</p>
+<h3>Mitigations now in place</h3>
+<ul>
+<li>The session cookie is <code>HttpOnly</code>, so mirrored scripts cannot read it.</li>
+<li>Mutating requests are CSRF-checked by origin, so a mirrored script cannot ride
+the session to create or delete jobs.</li>
+<li>The preview response sets <code>X-Frame-Options: ALLOWALL</code> and
+<code>frame-ancestors *</code> deliberately — the content is <em>meant</em> to be framed.</li>
+</ul>
+<h3>Still true, and still a real risk</h3>
+<p>A mirrored page runs with your origin&#39;s privileges for anything a script can do
+with credentials attached. The complete fix is to serve previews from a
+<strong>separate origin</strong>, which is a deployment change, not a code change. Until then:</p>
+<blockquote>
+<p>Treat a mirrored page as untrusted code running in your app&#39;s origin. Do not
+mirror a site you do not trust into an instance that holds anything valuable.</p>
+</blockquote>
+<hr>
+<h2>5. Stored credentials</h2>
+<p>Authentication profiles hold live cookies and tokens for third-party sites.</p>
+<p><strong>Fixed:</strong> <code>storage_state</code> is sealed with <strong>AES-256-GCM</strong> before it is written and
+opened on read.</p>
+<ul>
+<li>Key material: <code>WEBSTUDIO_SECRET</code>, falling back to <code>WEBSTUDIO_ACCESS_TOKEN</code>.</li>
+<li>Values carry an <code>enc:v1:</code> prefix, so pre-existing plaintext rows keep working
+and migrate lazily.</li>
+<li>With no secret configured, values are stored unencrypted and
+<code>isEncryptionEnabled()</code> reports false — the docs say so plainly rather than
+implying protection that is not there.</li>
+<li>Changing the secret makes previously sealed profiles unreadable; they return
+empty rather than throwing, and can simply be re-captured.</li>
+</ul>
+<p><strong>Still open:</strong> the profiles table has no per-user ownership. Anyone who can read
+the database and reach <code>/api/auth/profiles</code> sees the metadata for every profile.</p>
+<hr>
+<h2>6. Mock authentication endpoints</h2>
+<p><code>/api/auth/session</code> and <code>/api/auth/[...nextauth]</code> return a fabricated admin
+session. They exist so a <em>mirrored</em> NextAuth site works offline, because such a
+site calls those paths at its own root.</p>
+<p><strong>Fixed:</strong> both routes now refuse unless the request carries the
+<code>webstudio_preview_id</code> cookie — the one the preview route sets. Outside a mirror
+preview they return <code>403</code>, so they can no longer be used as a session source for
+anything else.</p>
+<p>They remain fixtures, not authentication: nothing is signed or verified.</p>
+<hr>
+<h2>7. Rate limiting and resource limits</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>control</th>
+<th>value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>per-IP token bucket</td>
+<td><code>lib/security/rate-limit.ts</code></td>
+</tr>
+<tr>
+<td>concurrent jobs</td>
+<td>50, with a 20-second stale sweep</td>
+</tr>
+<tr>
+<td>wget job wall clock</td>
+<td>20 minutes</td>
+</tr>
+<tr>
+<td>live proxy response</td>
+<td>25 MB, then <code>413</code></td>
+</tr>
+<tr>
+<td>per-resource size</td>
+<td><code>lib/security/content-limit.ts</code></td>
+</tr>
+<tr>
+<td>log tail served</td>
+<td>1 MB / 10 000 lines</td>
+</tr>
+</tbody></table></div>
+<p><code>x-forwarded-for</code> is trusted for the client IP. Behind a proxy that does not set
+it, every caller shares one bucket; if the app is exposed directly, the header
+can be spoofed to dodge the limit.</p>
+<hr>
+<h2>8. Remaining gaps</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>gap</th>
+<th>detail</th>
+<th>suggested fix</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Preview shares the app origin</strong></td>
+<td>mirrored scripts run with this origin&#39;s privileges</td>
+<td>serve previews from a separate origin/subdomain</td>
+</tr>
+<tr>
+<td><strong>No per-user ownership</strong></td>
+<td>one shared token, so anyone with it sees every job</td>
+<td>add real accounts and bind jobs to them</td>
+</tr>
+<tr>
+<td><strong><code>x-forwarded-for</code> trusted</strong></td>
+<td>rate limit can be bypassed when directly exposed</td>
+<td>trust it only from a known proxy</td>
+</tr>
+<tr>
+<td><strong>TLS verification disabled for wget</strong></td>
+<td><code>--no-check-certificate</code> in the mirror strategy</td>
+<td>drop the flag and accept some failures</td>
+</tr>
+<tr>
+<td><strong>No audit log</strong></td>
+<td>nothing records who created or downloaded what</td>
+<td>append-only job/access log</td>
+</tr>
+<tr>
+<td><strong>Profile ownership</strong></td>
+<td>profiles are global, not per-session</td>
+<td>scope by owner once accounts exist</td>
+</tr>
+<tr>
+<td><strong>Live proxy is an SSRF surface</strong></td>
+<td>guarded, but broader than a file server</td>
+<td>keep it behind the gate; consider disabling in production</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2>9. Deployment checklist</h2>
+<ol>
+<li>Set <code>WEBSTUDIO_ACCESS_TOKEN</code> — a long random value.</li>
+<li>Set <code>WEBSTUDIO_SECRET</code> — separate from the access token if possible.</li>
+<li>Do <strong>not</strong> set <code>WEBSTUDIO_ALLOW_OPEN</code>.</li>
+<li>Put captured data and the database on a mounted volume
+(<code>WEBSTUDIO_DATA_DIR</code>, <code>WEBSTUDIO_DOWNLOAD_DIR</code>) so they survive redeploys.</li>
+<li>Terminate TLS in front of the app; the session cookie is <code>Secure</code> in
+production and will not be sent over plain http.</li>
+<li>Serve previews from a separate origin if you mirror untrusted sites.</li>
+<li>Set a global disk quota — the per-job limit does not bound the sum.</li>
+<li>Re-read this document after any change to <code>middleware.ts</code>.</li>
+</ol>
+</article>
+    <footer class="foot">
+      <a href="https://github.com/chaudharyvivek1/web-studio/blob/main/docs/04-security.md">Edit docs/04-security.md on GitHub</a>
+      <span>·</span>
+      <a href="https://github.com/chaudharyvivek1/web-studio/tree/main/docs">All docs in the repository</a>
+    </footer>
+  </main>
+</div>
+<script src="site/site.js" defer></script>
+</body>
+</html>

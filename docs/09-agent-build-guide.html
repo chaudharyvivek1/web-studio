@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Build guide for an AI agent · WebStudio</title>
+<meta name="description" content="A self-hostable studio for capturing complete websites — including JavaScript-rendered single-page apps and password-protected dashboards — then browsing the capture, auditing what was fetched, and exporting it as a standalone bundle." />
+<link rel="stylesheet" href="site/site.css" />
+<script>try{var t=localStorage.getItem('docs-theme');document.documentElement.dataset.theme=(t==='light'||(!t&&matchMedia('(prefers-color-scheme: light)').matches))?'light':'dark';}catch(e){}</script>
+</head>
+<body data-page="09-agent-build-guide">
+<header class="top">
+  <a class="brand" href="index.html"><span class="dot"></span>WebStudio</a>
+  <span class="tagline">Mirror a website, inspect it live, and hand someone a folder that runs offline with no dependencies.</span>
+  <input id="q" type="search" placeholder="Filter pages…" aria-label="Filter pages" />
+  <a class="gh" href="https://github.com/chaudharyvivek1/web-studio" target="_blank" rel="noreferrer">GitHub ↗</a>
+  <button id="theme" type="button" aria-label="Toggle light and dark theme">◐</button>
+</header>
+<div class="layout">
+  <nav class="side" id="side"><div class="group" data-group="Home">
+  <p class="group-title">Home</p>
+  <ul><li><a href="docs-index.html" data-slug="docs-index">All pages</a></li><li><a href="index.html" data-slug="index">WebStudio</a></li></ul>
+</div>
+<div class="group" data-group="docs">
+  <p class="group-title">Docs</p>
+  <ul><li><a href="01-architecture.html" data-slug="01-architecture">Architecture</a></li><li><a href="02-crawl-lifecycle.html" data-slug="02-crawl-lifecycle">The crawl lifecycle</a></li><li><a href="03-data-model.html" data-slug="03-data-model">Data model</a></li><li><a href="04-security.html" data-slug="04-security">Security model</a></li><li><a href="05-recreation-guide.html" data-slug="05-recreation-guide">Recreation guide</a></li><li><a href="06-project-structure.html" data-slug="06-project-structure">Project structure</a></li><li><a href="07-auth-emulation.html" data-slug="07-auth-emulation">Auth emulation — cloning the login and sign-up journey</a></li><li><a href="08-endpoint-discovery.html" data-slug="08-endpoint-discovery">Endpoint discovery</a></li><li><a href="09-agent-build-guide.html" data-slug="09-agent-build-guide">Build guide for an AI agent</a></li><li><a href="10-troubleshooting.html" data-slug="10-troubleshooting">Troubleshooting</a></li><li><a href="11-live-proxy.html" data-slug="11-live-proxy">Live proxy — rendering the real site</a></li><li><a href="12-deployment.html" data-slug="12-deployment">Deployment</a></li><li><a href="readme.html" data-slug="readme">WebStudio documentation</a></li></ul>
+</div>
+<div class="group" data-group="api">
+  <p class="group-title">api</p>
+  <ul><li><a href="api-01-post-api-mirror.html" data-slug="api-01-post-api-mirror">POST /api/mirror</a></li><li><a href="api-02-get-api-mirror-id-progress.html" data-slug="api-02-get-api-mirror-id-progress">GET /api/mirror/[id]/progress</a></li><li><a href="api-03-get-api-mirror-id-overview.html" data-slug="api-03-get-api-mirror-id-overview">GET /api/mirror/[id]/overview</a></li><li><a href="api-04-get-api-mirror-id-assets.html" data-slug="api-04-get-api-mirror-id-assets">GET /api/mirror/[id]/assets</a></li><li><a href="api-05-get-api-mirror-id-files.html" data-slug="api-05-get-api-mirror-id-files">GET /api/mirror/[id]/files</a></li><li><a href="api-06-get-api-mirror-id-logs.html" data-slug="api-06-get-api-mirror-id-logs">GET /api/mirror/[id]/logs</a></li><li><a href="api-07-get-api-mirror-id-manifest.html" data-slug="api-07-get-api-mirror-id-manifest">GET /api/mirror/[id]/manifest</a></li><li><a href="api-08-get-api-mirror-id-network.html" data-slug="api-08-get-api-mirror-id-network">GET /api/mirror/[id]/network</a></li><li><a href="api-09-get-api-mirror-id-health.html" data-slug="api-09-get-api-mirror-id-health">GET /api/mirror/[id]/health</a></li><li><a href="api-10-get-api-mirror-id-preview-path.html" data-slug="api-10-get-api-mirror-id-preview-path">GET /api/mirror/[id]/preview/[[...path]]</a></li><li><a href="api-11-post-api-mirror-id-pause.html" data-slug="api-11-post-api-mirror-id-pause">POST /api/mirror/[id]/pause</a></li><li><a href="api-12-post-api-mirror-id-resume.html" data-slug="api-12-post-api-mirror-id-resume">POST /api/mirror/[id]/resume</a></li><li><a href="api-13-post-api-mirror-id-cancel.html" data-slug="api-13-post-api-mirror-id-cancel">POST /api/mirror/[id]/cancel</a></li><li><a href="api-14-post-api-mirror-id-retry.html" data-slug="api-14-post-api-mirror-id-retry">POST /api/mirror/[id]/retry</a></li><li><a href="api-15-post-api-mirror-id-auth-login.html" data-slug="api-15-post-api-mirror-id-auth-login">POST /api/mirror/[id]/auth-login</a></li><li><a href="api-16-get-api-download-id.html" data-slug="api-16-get-api-download-id">GET /api/download/[id]</a></li><li><a href="api-17-post-api-mirror-auth.html" data-slug="api-17-post-api-mirror-auth">POST /api/mirror/auth</a></li><li><a href="api-18-post-api-auth-login.html" data-slug="api-18-post-api-auth-login">POST /api/auth/login</a></li><li><a href="api-19-api-auth-session.html" data-slug="api-19-api-auth-session">GET /api/auth/session · POST /api/auth/session</a></li><li><a href="api-20-api-auth-nextauth.html" data-slug="api-20-api-auth-nextauth">GET|POST /api/auth/[...nextauth]</a></li><li><a href="api-21-api-auth-profiles.html" data-slug="api-21-api-auth-profiles">GET /api/auth/profiles · POST /api/auth/profiles</a></li><li><a href="api-22-delete-api-auth-profiles-id.html" data-slug="api-22-delete-api-auth-profiles-id">DELETE /api/auth/profiles/[id]</a></li><li><a href="api-23-get-api-github-stars.html" data-slug="api-23-get-api-github-stars">GET /api/github-stars</a></li><li><a href="api-24-middleware-asset-rewrite.html" data-slug="api-24-middleware-asset-rewrite">middleware.ts — asset rewrite middleware</a></li><li><a href="api-25-get-api-mirror-id-auth-flow.html" data-slug="api-25-get-api-mirror-id-auth-flow">GET /api/mirror/[id]/auth-flow</a></li><li><a href="api-26-get-api-mirror-id-endpoints.html" data-slug="api-26-get-api-mirror-id-endpoints">GET /api/mirror/[id]/endpoints</a></li><li><a href="api-27-get-api-mirror-id-live-path.html" data-slug="api-27-get-api-mirror-id-live-path">GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS /api/mirror/[id]/live/[[...path]]</a></li><li><a href="api-28-post-api-auth-access.html" data-slug="api-28-post-api-auth-access">GET|POST|DELETE /api/auth/access</a></li><li><a href="api.html" data-slug="api">API reference</a></li></ul>
+</div></nav>
+  <main class="content">
+    <p class="crumbs"><a href="index.html">WebStudio</a> / docs</p>
+<article class="md"><h1>Build guide for an AI agent</h1>
+<p>You are reading this because you are about to build, extend or repair WebStudio.
+This document is written for you: it states the invariants the system depends on,
+the order to build in, the contract each module must honour, and how to prove the
+work is correct without a human watching.</p>
+<p>Read <a href="01-architecture.html">01-architecture.md</a> and
+<a href="02-crawl-lifecycle.html">02-crawl-lifecycle.md</a> first if you have not. They explain
+<em>what</em> the system is; this document explains <em>how to build it</em> and <em>how not to
+break it</em>.</p>
+<hr>
+<h2>0. Ground rules</h2>
+<ol>
+<li><strong>Never fabricate a result.</strong> If a crawl, a route or a build step did not
+run, say so. A reported success that did not happen is worse than a reported
+failure.</li>
+<li><strong>Prefer additive change.</strong> This is a 13,000-line codebase with a crawler that
+cannot be verified by reading. New modules and new routes are cheap; rewriting
+<code>lib/crawler/</code> is expensive and will silently change behaviour.</li>
+<li><strong>Verify with the tools you have.</strong> Syntax-check every TypeScript file before
+claiming a change compiles. Run pure modules against fixtures. Do not claim a
+UI works because the code looks right.</li>
+<li><strong>One source of truth per concern.</strong> The rules in §2 are not stylistic
+preferences; violating them produces bugs that only appear under load or
+after a restart.</li>
+</ol>
+<hr>
+<h2>1. Prerequisites</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>need</th>
+<th>why</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Node 22+</td>
+<td><code>better-sqlite3@13</code> declares <code>engines.node &gt;= 22</code> and will segfault on 20</td>
+</tr>
+<tr>
+<td>Playwright + Chromium</td>
+<td>the browser engine and every authenticated crawl</td>
+</tr>
+<tr>
+<td>system <code>wget</code></td>
+<td>the fast mirror strategy; optional but strongly preferred</td>
+</tr>
+<tr>
+<td>system <code>zip</code></td>
+<td>much faster export than the JS fallback</td>
+</tr>
+</tbody></table></div>
+<p><strong>Always install with <code>npm run setup</code></strong>, never a bare <code>npm install</code>.</p>
+<p><code>better-sqlite3@13</code> ships prebuilt binaries (<code>prebuilds/win32-x64.node</code>) but also
+ships a <code>binding.gyp</code> with no declared install script, so npm automatically runs
+<code>node-gyp rebuild</code> — which needs MSVC on Windows and fails everywhere it is
+absent. <code>npm run setup</code> expands to
+<code>npm install --ignore-scripts &amp;&amp; npx playwright install chromium chromium-headless-shell</code>, skipping the pointless compile and fetching the
+browsers explicitly. Skipping install scripts is safe here because the only
+packages that declare them (<code>sharp</code>, <code>unrs-resolver</code>) ship their binaries as
+optional platform packages.</p>
+<p>Do not &quot;fix&quot; a failed install by downgrading Node: <code>better-sqlite3@13</code> requires
+Node 22 or newer and segfaults on 20. See
+<a href="10-troubleshooting.html">10-troubleshooting.md</a>.</p>
+<hr>
+<h2>2. Invariants — break these and the app breaks</h2>
+<p>These are the load-bearing rules. Each one exists because violating it caused a
+real bug.</p>
+<h3>2.1 Every filesystem path goes through <code>lib/resolveDir.ts</code></h3>
+<p><code>getBaseDownloadDir(id)</code> and <code>resolveTargetDir(id, hostname)</code> are the only
+permitted way to locate a job&#39;s files. A route that builds a path itself will
+disagree with the preview route about where the mirror lives, and the mirror will
+render blank.</p>
+<h3>2.2 Every job-scoped route calls <code>ensureJobExists(id)</code> first</h3>
+<p>The in-memory job map is lost on restart and on every serverless cold start.
+<code>ensureJobExists</code> rehydrates from <code>job.json</code>. Skip it and every in-flight job
+becomes a 404 after a redeploy.</p>
+<h3>2.3 Live state lives in <code>lib/jobStore.ts</code>, durable state in <code>lib/db/</code></h3>
+<p><code>activeJobs</code>, <code>activeProcesses</code>, <code>activeJobControls</code> are the hot path. SQLite is
+for anything that must survive a restart. Do not make SQLite the progress path;
+do not treat the in-memory map as durable.</p>
+<h3>2.4 Security helpers are imported, never re-implemented</h3>
+<p><code>validateURL</code>, <code>dnsGuard</code>, <code>redirectGuard</code>, <code>contentLimit</code> and the rate limiter
+live in <code>lib/security/</code>. A new route that accepts a URL must run the same
+sequence as <code>POST /api/mirror</code>: validate → blocklist → DNS guard → rate limit.
+<code>POST /api/mirror/auth</code> is the existing counter-example and is flagged as a gap
+in <a href="04-security.html">04-security.md</a> — do not copy it.</p>
+<h3>2.5 In the preview route, resolution order is not negotiable</h3>
+<p>The six tiers exist in a specific order. In particular:</p>
+<ul>
+<li>the <strong>SPA fallback must be last</strong> — if it runs before the static-asset search,
+a missing JavaScript chunk is answered with <code>index.html</code> and the browser
+reports a syntax error;</li>
+<li>the <strong>path-traversal guard must run after every tier</strong> — placing it earlier
+lets a fallback escape the job directory;</li>
+<li>the <strong>corrupt-entry guard</strong> deliberately unlinks a captured ISP/Google 404 page
+saved as <code>index.html</code>, because it would otherwise shadow the real page forever.</li>
+</ul>
+<h3>2.6 The auth runtime must be injected before the legacy hydration script</h3>
+<p>Each <code>&lt;head&gt;</code> replacement in the preview route inserts immediately after the
+opening tag, so the <strong>last</strong> replacement ends up <strong>first</strong> in the document. The
+auth runtime&#39;s replacement is written after the legacy script&#39;s replacement for
+exactly this reason: it must register its <code>submit</code> listener first so
+<code>stopImmediatePropagation()</code> prevents the legacy handler from also firing.
+Reverse the order and every login submits twice.</p>
+<h3>2.7 The injected client script is a <code>String.raw</code> template</h3>
+<p><code>CLIENT_SCRIPT</code> in <code>lib/authflow/runtime.ts</code> is embedded verbatim. It must stay
+ES5, single-quoted, with <strong>no backticks and no <code>${</code></strong>. <code>__CONFIG__</code> is the only
+substitution point. A stray backtick corrupts the generated script and the
+preview fails with a parse error inside a page you cannot easily inspect.</p>
+<h3>2.8 The access gate runs first, in middleware</h3>
+<p><code>middleware.ts</code> authenticates before it rewrites anything. A new route inherits
+the gate automatically — do <strong>not</strong> add it to <code>PUBLIC_PATHS</code> unless it must work
+without a session (there are exactly two: <code>/login</code> and <code>/api/auth/access</code>).</p>
+<p>If you add a route that returns data, assume it is protected and make sure it
+behaves correctly with a <code>401</code> when the cookie is missing.</p>
+<h3>2.9 Preview helpers live in <code>lib/preview/</code></h3>
+<p>The preview route is an orchestrator. MIME overrides, path resolution and the
+containment guard are in <code>lib/preview/{mime,paths,security}.ts</code> so they can be
+tested without a server.</p>
+<p>The containment check (<code>isWithinBase</code>) runs <strong>once, after every resolution
+tier</strong>. Moving it inside a tier lets a later fallback escape the job directory.</p>
+<h3>2.10 Analysis modules are pure</h3>
+<p><code>lib/analysis/*</code> takes data and returns a result. No network, no request object,
+no filesystem writes. This is what makes them testable against fixtures — the
+way the endpoint and auth detectors are verified below.</p>
+<hr>
+<h2>3. Build order</h2>
+<p>Each phase ends in something observable. Do not skip ahead; later phases assume
+the earlier ones work.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>phase</th>
+<th>deliverable</th>
+<th>proof it works</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>prerequisites installed</td>
+<td><code>node -v</code> ≥ 22, <code>npx playwright --version</code></td>
+</tr>
+<tr>
+<td>1</td>
+<td>static mirror + file server</td>
+<td><code>wget --mirror</code> output opens in a browser</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>POST /api/mirror</code>, <code>GET …/progress</code>, <code>GET …/files</code></td>
+<td>a job id, an SSE stream, a file tree</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>GET …/preview/[[...path]]</code> with all six tiers</td>
+<td>a real SPA renders inside the iframe</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>middleware.ts</code> asset rewrite</td>
+<td>the SPA renders <em>without</em> manual URL fixes</td>
+</tr>
+<tr>
+<td>5</td>
+<td>crawl engine, scope, limits, presets</td>
+<td>a scoped crawl respects its budget</td>
+</tr>
+<tr>
+<td>6</td>
+<td>pause / resume / cancel / retry</td>
+<td>status transitions are observable</td>
+</tr>
+<tr>
+<td>7</td>
+<td>auth capture + emulation</td>
+<td>the login journey completes offline</td>
+</tr>
+<tr>
+<td>8</td>
+<td>ZIP export with runnable bundle</td>
+<td><code>node server.js</code> serves the mirror</td>
+</tr>
+<tr>
+<td>9</td>
+<td>analysis surface (overview, assets, health, network, endpoints)</td>
+<td>tabs populate</td>
+</tr>
+<tr>
+<td>10</td>
+<td>SQLite persistence</td>
+<td><code>retry</code> works after a restart</td>
+</tr>
+</tbody></table></div>
+<p><a href="05-recreation-guide.html">05-recreation-guide.md</a> expands each phase with the
+specific traps.</p>
+<hr>
+<h2>4. Module contracts</h2>
+<p>Each module&#39;s responsibility, and what it must not do.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>module</th>
+<th>responsibility</th>
+<th>must not</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>lib/resolveDir.ts</code></td>
+<td>decide where a job&#39;s files are</td>
+<td>do any I/O beyond existence checks</td>
+</tr>
+<tr>
+<td><code>lib/jobStore.ts</code></td>
+<td>hold live job/process/control state</td>
+<td>touch the database</td>
+</tr>
+<tr>
+<td><code>lib/db/client.ts</code></td>
+<td>durable CRUD over SQLite</td>
+<td>be on the progress hot path</td>
+</tr>
+<tr>
+<td><code>lib/security/validate-url.ts</code></td>
+<td>accept or reject a URL</td>
+<td>fetch the URL</td>
+</tr>
+<tr>
+<td><code>lib/security/dns-guard.ts</code></td>
+<td>reject hosts resolving to private ranges</td>
+<td>cache decisions forever</td>
+</tr>
+<tr>
+<td><code>lib/crawler/engine.ts</code></td>
+<td>orchestrate a frontier crawl</td>
+<td>return HTTP responses</td>
+</tr>
+<tr>
+<td><code>lib/crawler/scope.ts</code></td>
+<td>decide if a URL is in scope</td>
+<td>mutate the frontier</td>
+</tr>
+<tr>
+<td><code>lib/crawler/limits.ts</code></td>
+<td>enforce page/asset/byte/time budgets</td>
+<td>throw on budget exhaustion — it must stop cleanly</td>
+</tr>
+<tr>
+<td><code>lib/processor/rewrite.ts</code></td>
+<td>make document URLs point at local copies</td>
+<td>fetch anything</td>
+</tr>
+<tr>
+<td><code>lib/authflow/detect.ts</code></td>
+<td>find auth forms and the session contract</td>
+<td>execute target code</td>
+</tr>
+<tr>
+<td><code>lib/authflow/runtime.ts</code></td>
+<td>render the injected client script</td>
+<td>contain backticks</td>
+</tr>
+<tr>
+<td><code>lib/analysis/endpoints.ts</code></td>
+<td>merge three sources into one catalogue</td>
+<td>call the network</td>
+</tr>
+<tr>
+<td><code>lib/analysis/health.ts</code></td>
+<td>score a mirror 0-100</td>
+<td>read files</td>
+</tr>
+<tr>
+<td><code>lib/preview/paths.ts</code></td>
+<td>resolve a request path to a file on disk</td>
+<td>touch the request</td>
+</tr>
+<tr>
+<td><code>lib/preview/security.ts</code></td>
+<td>decide whether a resolved path is inside the job dir</td>
+<td>resolve paths itself</td>
+</tr>
+<tr>
+<td><code>lib/security/app-auth.ts</code></td>
+<td>sign and verify the session cookie</td>
+<td>use <code>node:crypto</code> (must run on Edge)</td>
+</tr>
+<tr>
+<td><code>lib/security/crypto.ts</code></td>
+<td>seal and open stored profiles</td>
+<td>be imported by middleware (Edge)</td>
+</tr>
+<tr>
+<td><code>app/api/**/route.ts</code></td>
+<td>validate, delegate, respond</td>
+<td>contain crawl logic</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2>5. Verifying work without a browser</h2>
+<p>You will usually be unable to run the Next.js dev server. That is not a reason to
+guess. Use these three checks in order.</p>
+<h3>5.1 Syntax-check every TypeScript file</h3>
+<p>Bundle a parser and transform each file. <code>esbuild</code> is enough and installs in
+seconds:</p>
+<pre><code class="language-bash">mkdir -p tools &amp;&amp; cd tools
+echo &#39;{&quot;name&quot;:&quot;tools&quot;,&quot;private&quot;:true,&quot;version&quot;:&quot;1.0.0&quot;}&#39; &gt; package.json
+npm install esbuild
+</code></pre>
+<pre><code class="language-js">// tools/check.mjs
+import * as esbuild from &#39;esbuild&#39;;
+import fs from &#39;fs&#39;; import path from &#39;path&#39;;
+const root = &#39;&lt;repo&gt;&#39;; const files = [];
+(function walk(d){ for (const e of fs.readdirSync(d,{withFileTypes:true})) {
+  if ([&#39;node_modules&#39;,&#39;.git&#39;,&#39;.next&#39;].includes(e.name)) continue;
+  const p = path.join(d,e.name);
+  if (e.isDirectory()) walk(p); else if (/\.(ts|tsx)$/.test(e.name)) files.push(p);
+}})(root);
+let fail = 0;
+for (const f of files) {
+  try { await esbuild.transform(fs.readFileSync(f,&#39;utf8&#39;),
+        { loader: f.endsWith(&#39;.tsx&#39;) ? &#39;tsx&#39; : &#39;ts&#39;, jsx: &#39;automatic&#39;, target: &#39;es2022&#39; }); }
+  catch (e) { fail++; console.log(&#39;FAIL&#39;, f, e.errors?.[0]?.text); }
+}
+console.log(`checked ${files.length} files, failures: ${fail}`);
+</code></pre>
+<p><strong>Do not</strong> run <code>npm install</code> in the project on a memory-constrained machine; it
+can OOM the npm process itself. Install only the tools you need, in a separate
+directory.</p>
+<h3>5.2 Run the pure modules against fixtures</h3>
+<p><code>lib/authflow/detect.ts</code> and <code>lib/analysis/endpoints.ts</code> have no Next.js
+dependencies, so they bundle and run under plain Node:</p>
+<pre><code class="language-bash">npx esbuild lib/authflow/detect.ts --bundle --platform=node --format=cjs --outfile=/tmp/detect.js
+node -e &quot;console.log(require(&#39;/tmp/detect.js&#39;).detectAuthFlow(&#39;j&#39;,&#39;example.com&#39;,&#39;/tmp/mirror&#39;))&quot;
+</code></pre>
+<p>Build a fixture mirror (<code>login.html</code> with one password field, <code>signup.html</code> with
+two, <code>dashboard.html</code>, an <code>assets/app.js</code> containing
+<code>axios.post(&#39;/api/auth/login&#39;)</code> and <code>api.get(&#39;/api/users/42/profile&#39;)</code>) and assert:</p>
+<ul>
+<li><code>login.html</code> → <code>kind: &quot;login&quot;</code>, confidence ≥ 0.8</li>
+<li><code>signup.html</code> → <code>kind: &quot;signup&quot;</code>, confidence ≥ 0.9</li>
+<li><code>entryPage</code> → <code>dashboard.html</code></li>
+<li><code>sessionCookies</code> includes the cookie name assigned in the JS</li>
+<li><code>storageKeys</code> includes the <code>localStorage</code> key</li>
+<li>the catalogue has <strong>both</strong> <code>GET /api/auth/login</code> and <code>POST /api/auth/login</code></li>
+<li><code>/api/users/42/profile</code> is <code>GET</code> and <code>parameterised: true</code></li>
+</ul>
+<p>That last pair is the regression test for verb inference — see
+<a href="08-endpoint-discovery.html">08-endpoint-discovery.md</a>.</p>
+<h3>5.3 Test the injected script in a fake DOM</h3>
+<p>Extract <code>CLIENT_SCRIPT</code>, <code>node --check</code> it, then evaluate it with stubs for
+<code>window</code>, <code>document</code> and <code>localStorage</code>, capture the registered <code>submit</code>
+listener, and drive it with fake forms. Assert:</p>
+<ol>
+<li>sign up with a new email → account created, session set</li>
+<li>sign in with the right password → session set</li>
+<li>sign in with a wrong password → <strong>no</strong> session created</li>
+<li><code>signOut()</code> → session cleared</li>
+</ol>
+<h3>5.4 Structural checks</h3>
+<ul>
+<li>Every <code>app/api/**/route.ts</code> has a document in <code>docs/api/</code>.</li>
+<li>Every doc&#39;s declared <code>**Source:**</code> path exists.</li>
+<li>No internal markdown link in <code>docs/</code> is broken.</li>
+<li><code>package.json</code> and <code>package-lock.json</code> parse.</li>
+</ul>
+<hr>
+<h2>6. Failure modes and their causes</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>symptom</th>
+<th>cause</th>
+<th>fix</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&#39;next&#39; is not recognized</code></td>
+<td>install aborted earlier</td>
+<td>clean <code>node_modules</code>, reinstall</td>
+</tr>
+<tr>
+<td><code>node-gyp</code> / MSVC error on Windows</td>
+<td>npm&#39;s fallback build for <code>better-sqlite3</code></td>
+<td><code>npm run setup</code> (or <code>npm install --ignore-scripts</code>)</td>
+</tr>
+<tr>
+<td>segfault at runtime on SQLite</td>
+<td>Node 20 with <code>better-sqlite3@13</code></td>
+<td>use Node 22+</td>
+</tr>
+<tr>
+<td>preview shows a white screen</td>
+<td>SPA asset URLs hit your origin</td>
+<td>check <code>middleware.ts</code> referer matching</td>
+</tr>
+<tr>
+<td>missing chunk returns HTML</td>
+<td>SPA fallback ordered before static search</td>
+<td>move the fallback last</td>
+</tr>
+<tr>
+<td>mirror renders the wrong page for <code>/</code></td>
+<td>a captured ISP 404 saved as <code>index.html</code></td>
+<td>the corrupt-entry guard should unlink it</td>
+</tr>
+<tr>
+<td>every job 404s after redeploy</td>
+<td>a route skipped <code>ensureJobExists</code></td>
+<td>add it</td>
+</tr>
+<tr>
+<td>login submits twice</td>
+<td>auth runtime injected after the legacy script</td>
+<td>reverse the injection order</td>
+</tr>
+<tr>
+<td>everything 503s</td>
+<td>production with no <code>WEBSTUDIO_ACCESS_TOKEN</code></td>
+<td>set the token, or <code>WEBSTUDIO_ALLOW_OPEN=1</code></td>
+</tr>
+<tr>
+<td>API 401s but pages load</td>
+<td><code>Secure</code> cookie over plain http</td>
+<td>terminate TLS, or run in development</td>
+</tr>
+<tr>
+<td>profiles unreadable after deploy</td>
+<td><code>WEBSTUDIO_SECRET</code> changed</td>
+<td>keep the secret stable; re-capture</td>
+</tr>
+<tr>
+<td>jobs vanish on redeploy</td>
+<td>storage dirs not on a mounted volume</td>
+<td>set <code>WEBSTUDIO_DATA_DIR</code> / <code>WEBSTUDIO_DOWNLOAD_DIR</code></td>
+</tr>
+<tr>
+<td>preview script syntax error</td>
+<td>a backtick or <code>${</code> inside <code>CLIENT_SCRIPT</code></td>
+<td>keep it ES5</td>
+</tr>
+<tr>
+<td>pause does nothing</td>
+<td>the <code>wget</code> strategy ignores job controls</td>
+<td>documented limitation, not a bug to chase</td>
+</tr>
+<tr>
+<td><code>POST /api/mirror/auth</code> accepts anything</td>
+<td>it skips URL validation</td>
+<td>known gap, see security doc</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2>7. Extension recipes</h2>
+<h3>Add an endpoint</h3>
+<ol>
+<li>Create <code>app/api/&lt;path&gt;/route.ts</code> exporting <code>GET</code>/<code>POST</code>.</li>
+<li><code>ensureJobExists(id)</code> first; <code>resolveTargetDir</code> for any path.</li>
+<li>Return <code>NextResponse.json(...)</code>; errors as <code>{ error: string }</code>.</li>
+<li>Add <code>docs/api/NN-&lt;slug&gt;.md</code> using the same template, and a row in
+<code>docs/api/README.md</code>.</li>
+</ol>
+<h3>Add a studio tab</h3>
+<ol>
+<li>Create <code>components/mirror/XTab.tsx</code> as a self-fetching client component
+taking <code>{ id }</code> so no state needs threading.</li>
+<li>Import it in <code>app/mirror/[id]/page.tsx</code>, add a <code>TabsTrigger</code> and a
+<code>TabsContent</code> with <code>data-[state=inactive]:hidden</code>.</li>
+<li>Handle three states explicitly: loading, error, empty.</li>
+</ol>
+<h3>Add an auth heuristic</h3>
+<ol>
+<li>Add the signal to <code>classifyForm</code> in <code>lib/authflow/detect.ts</code> and adjust
+confidence.</li>
+<li>Add a row to the signal table in <a href="07-auth-emulation.html">07-auth-emulation.md</a>.</li>
+<li>Add a fixture page and an assertion to the §5.2 test set.</li>
+</ol>
+<hr>
+<h2>8. Definition of done</h2>
+<p>A change is complete only when all of these hold:</p>
+<ul>
+<li><input disabled="" type="checkbox"> every <code>.ts</code>/<code>.tsx</code> file passes the syntax check</li>
+<li><input disabled="" type="checkbox"> pure modules were exercised against a fixture, not just read</li>
+<li><input disabled="" type="checkbox"> new routes appear in <code>docs/api/README.md</code> with their own document</li>
+<li><input disabled="" type="checkbox"> new behaviour is described in the relevant <code>docs/</code> file</li>
+<li><input disabled="" type="checkbox"> no invariant in §2 was violated</li>
+<li><input disabled="" type="checkbox"> anything that could not be verified is stated plainly in the summary</li>
+</ul>
+</article>
+    <footer class="foot">
+      <a href="https://github.com/chaudharyvivek1/web-studio/blob/main/docs/09-agent-build-guide.md">Edit docs/09-agent-build-guide.md on GitHub</a>
+      <span>·</span>
+      <a href="https://github.com/chaudharyvivek1/web-studio/tree/main/docs">All docs in the repository</a>
+    </footer>
+  </main>
+</div>
+<script src="site/site.js" defer></script>
+</body>
+</html>

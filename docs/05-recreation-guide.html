@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Recreation guide · WebStudio</title>
+<meta name="description" content="A self-hostable studio for capturing complete websites — including JavaScript-rendered single-page apps and password-protected dashboards — then browsing the capture, auditing what was fetched, and exporting it as a standalone bundle." />
+<link rel="stylesheet" href="site/site.css" />
+<script>try{var t=localStorage.getItem('docs-theme');document.documentElement.dataset.theme=(t==='light'||(!t&&matchMedia('(prefers-color-scheme: light)').matches))?'light':'dark';}catch(e){}</script>
+</head>
+<body data-page="05-recreation-guide">
+<header class="top">
+  <a class="brand" href="index.html"><span class="dot"></span>WebStudio</a>
+  <span class="tagline">Mirror a website, inspect it live, and hand someone a folder that runs offline with no dependencies.</span>
+  <input id="q" type="search" placeholder="Filter pages…" aria-label="Filter pages" />
+  <a class="gh" href="https://github.com/chaudharyvivek1/web-studio" target="_blank" rel="noreferrer">GitHub ↗</a>
+  <button id="theme" type="button" aria-label="Toggle light and dark theme">◐</button>
+</header>
+<div class="layout">
+  <nav class="side" id="side"><div class="group" data-group="Home">
+  <p class="group-title">Home</p>
+  <ul><li><a href="docs-index.html" data-slug="docs-index">All pages</a></li><li><a href="index.html" data-slug="index">WebStudio</a></li></ul>
+</div>
+<div class="group" data-group="docs">
+  <p class="group-title">Docs</p>
+  <ul><li><a href="01-architecture.html" data-slug="01-architecture">Architecture</a></li><li><a href="02-crawl-lifecycle.html" data-slug="02-crawl-lifecycle">The crawl lifecycle</a></li><li><a href="03-data-model.html" data-slug="03-data-model">Data model</a></li><li><a href="04-security.html" data-slug="04-security">Security model</a></li><li><a href="05-recreation-guide.html" data-slug="05-recreation-guide">Recreation guide</a></li><li><a href="06-project-structure.html" data-slug="06-project-structure">Project structure</a></li><li><a href="07-auth-emulation.html" data-slug="07-auth-emulation">Auth emulation — cloning the login and sign-up journey</a></li><li><a href="08-endpoint-discovery.html" data-slug="08-endpoint-discovery">Endpoint discovery</a></li><li><a href="09-agent-build-guide.html" data-slug="09-agent-build-guide">Build guide for an AI agent</a></li><li><a href="10-troubleshooting.html" data-slug="10-troubleshooting">Troubleshooting</a></li><li><a href="11-live-proxy.html" data-slug="11-live-proxy">Live proxy — rendering the real site</a></li><li><a href="12-deployment.html" data-slug="12-deployment">Deployment</a></li><li><a href="readme.html" data-slug="readme">WebStudio documentation</a></li></ul>
+</div>
+<div class="group" data-group="api">
+  <p class="group-title">api</p>
+  <ul><li><a href="api-01-post-api-mirror.html" data-slug="api-01-post-api-mirror">POST /api/mirror</a></li><li><a href="api-02-get-api-mirror-id-progress.html" data-slug="api-02-get-api-mirror-id-progress">GET /api/mirror/[id]/progress</a></li><li><a href="api-03-get-api-mirror-id-overview.html" data-slug="api-03-get-api-mirror-id-overview">GET /api/mirror/[id]/overview</a></li><li><a href="api-04-get-api-mirror-id-assets.html" data-slug="api-04-get-api-mirror-id-assets">GET /api/mirror/[id]/assets</a></li><li><a href="api-05-get-api-mirror-id-files.html" data-slug="api-05-get-api-mirror-id-files">GET /api/mirror/[id]/files</a></li><li><a href="api-06-get-api-mirror-id-logs.html" data-slug="api-06-get-api-mirror-id-logs">GET /api/mirror/[id]/logs</a></li><li><a href="api-07-get-api-mirror-id-manifest.html" data-slug="api-07-get-api-mirror-id-manifest">GET /api/mirror/[id]/manifest</a></li><li><a href="api-08-get-api-mirror-id-network.html" data-slug="api-08-get-api-mirror-id-network">GET /api/mirror/[id]/network</a></li><li><a href="api-09-get-api-mirror-id-health.html" data-slug="api-09-get-api-mirror-id-health">GET /api/mirror/[id]/health</a></li><li><a href="api-10-get-api-mirror-id-preview-path.html" data-slug="api-10-get-api-mirror-id-preview-path">GET /api/mirror/[id]/preview/[[...path]]</a></li><li><a href="api-11-post-api-mirror-id-pause.html" data-slug="api-11-post-api-mirror-id-pause">POST /api/mirror/[id]/pause</a></li><li><a href="api-12-post-api-mirror-id-resume.html" data-slug="api-12-post-api-mirror-id-resume">POST /api/mirror/[id]/resume</a></li><li><a href="api-13-post-api-mirror-id-cancel.html" data-slug="api-13-post-api-mirror-id-cancel">POST /api/mirror/[id]/cancel</a></li><li><a href="api-14-post-api-mirror-id-retry.html" data-slug="api-14-post-api-mirror-id-retry">POST /api/mirror/[id]/retry</a></li><li><a href="api-15-post-api-mirror-id-auth-login.html" data-slug="api-15-post-api-mirror-id-auth-login">POST /api/mirror/[id]/auth-login</a></li><li><a href="api-16-get-api-download-id.html" data-slug="api-16-get-api-download-id">GET /api/download/[id]</a></li><li><a href="api-17-post-api-mirror-auth.html" data-slug="api-17-post-api-mirror-auth">POST /api/mirror/auth</a></li><li><a href="api-18-post-api-auth-login.html" data-slug="api-18-post-api-auth-login">POST /api/auth/login</a></li><li><a href="api-19-api-auth-session.html" data-slug="api-19-api-auth-session">GET /api/auth/session · POST /api/auth/session</a></li><li><a href="api-20-api-auth-nextauth.html" data-slug="api-20-api-auth-nextauth">GET|POST /api/auth/[...nextauth]</a></li><li><a href="api-21-api-auth-profiles.html" data-slug="api-21-api-auth-profiles">GET /api/auth/profiles · POST /api/auth/profiles</a></li><li><a href="api-22-delete-api-auth-profiles-id.html" data-slug="api-22-delete-api-auth-profiles-id">DELETE /api/auth/profiles/[id]</a></li><li><a href="api-23-get-api-github-stars.html" data-slug="api-23-get-api-github-stars">GET /api/github-stars</a></li><li><a href="api-24-middleware-asset-rewrite.html" data-slug="api-24-middleware-asset-rewrite">middleware.ts — asset rewrite middleware</a></li><li><a href="api-25-get-api-mirror-id-auth-flow.html" data-slug="api-25-get-api-mirror-id-auth-flow">GET /api/mirror/[id]/auth-flow</a></li><li><a href="api-26-get-api-mirror-id-endpoints.html" data-slug="api-26-get-api-mirror-id-endpoints">GET /api/mirror/[id]/endpoints</a></li><li><a href="api-27-get-api-mirror-id-live-path.html" data-slug="api-27-get-api-mirror-id-live-path">GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS /api/mirror/[id]/live/[[...path]]</a></li><li><a href="api-28-post-api-auth-access.html" data-slug="api-28-post-api-auth-access">GET|POST|DELETE /api/auth/access</a></li><li><a href="api.html" data-slug="api">API reference</a></li></ul>
+</div></nav>
+  <main class="content">
+    <p class="crumbs"><a href="index.html">WebStudio</a> / docs</p>
+<article class="md"><h1>Recreation guide</h1>
+<p>How to rebuild this system from nothing, in the order that keeps it runnable at
+every step. Each phase ends with something you can see working.</p>
+<h2>Phase 0 — prerequisites</h2>
+<p>Node 20+, and for the browser engine, Playwright with Chromium. Optional but
+recommended: system <code>zip</code> (much faster than the JS fallback) and <code>wget</code>.</p>
+<h2>Phase 1 — a static file server that mirrors one site</h2>
+<p>Start with the smallest thing that is useful. Fetch a site with <code>wget --mirror --page-requisites --convert-links --adjust-extension</code>, then serve the resulting
+directory. You now have the core value proposition and a baseline to compare
+every later phase against.</p>
+<p><strong>Do not skip this.</strong> Most of the complexity in the final system exists to fix
+specific ways this naive approach fails; knowing those failures firsthand is
+what makes the rest make sense.</p>
+<h2>Phase 2 — job identity and the three endpoints</h2>
+<p>Add:</p>
+<ol>
+<li><code>POST /api/mirror</code> — mint an id, create the directory, dispatch the fetch in
+the background, return <code>{id}</code> immediately.</li>
+<li><code>GET /api/mirror/[id]/progress</code> — SSE, 2-second interval, tail the log,
+walk the directory for counters.</li>
+<li><code>GET /api/mirror/[id]/files</code> — recursive tree.</li>
+</ol>
+<p>At this point you have a working product. Everything after this is fidelity and
+control.</p>
+<p><strong>Critical detail:</strong> <code>ensureJobExists(id)</code> must rehydrate the job from
+<code>job.json</code>. Without it, a server restart or a serverless cold start turns every
+in-flight job into a 404, and you will chase that bug for a week.</p>
+<h2>Phase 3 — the preview route</h2>
+<p>This is the hard part. Build the resolution tiers in this order and test each
+against a real site:</p>
+<ol>
+<li>Exact file, then <code>index.html</code> in a directory, then <code>+&#39;.html&#39;</code>.</li>
+<li><code>manifest.json</code> entry page, then <code>&lt;base&gt;/pages</code>, then recursive first HTML.</li>
+<li>Subdirectory scan, hostname-matching subdirectory first.</li>
+<li>Filename-only recursive search for static extensions.</li>
+<li>SPA fallback to <code>index.html</code> — <strong>last</strong>, never before the static search.</li>
+<li>Path-traversal guard around all of the above.</li>
+</ol>
+<p>Then add, in this order: explicit MIME overrides, the live holding page for
+in-progress jobs, on-demand asset fetching, and only then HTML post-processing.</p>
+<p><strong>Traps:</strong></p>
+<ul>
+<li><code>mime-types</code> gets <code>.mjs</code>, <code>.woff2</code> and <code>.webp</code> wrong. Hard-code them.</li>
+<li>A captured ISP 404 page saved as <code>index.html</code> will shadow everything. Detect
+and unlink it.</li>
+<li>If the SPA fallback runs before the static-asset search, missing chunks get
+served as HTML and the browser reports a syntax error in JavaScript.</li>
+</ul>
+<h2>Phase 4 — the asset rewrite middleware</h2>
+<p>Once the preview works when you navigate to it directly, it will still fail
+inside the iframe, because the mirrored app requests <code>/_next/static/...</code> and
+<code>/assets/...</code> from <em>your</em> origin. Add the middleware: resolve the job id from
+<code>Referer</code> first, then from a cookie the preview route sets, and rewrite
+unmatched paths into the preview route.</p>
+<p>The <code>/_next</code> case needs the referer check — both apps use that prefix, and only
+the referer distinguishes them.</p>
+<h2>Phase 5 — scope, limits and the real engine</h2>
+<p>Replace the naive fetcher with a frontier:</p>
+<ol>
+<li><code>discovery/</code> — extract candidates from HTML, CSS and sitemaps.</li>
+<li><code>scope.ts</code> — filter by host, registrable domain, path prefix, depth.</li>
+<li><code>visited.ts</code> — dedupe by normalised URL <strong>and</strong> content hash.</li>
+<li><code>concurrency.ts</code> + <code>queue.ts</code> — bounded worker pool with politeness delays.</li>
+<li><code>retry.ts</code> — exponential backoff on 5xx/429/network.</li>
+<li><code>limits.ts</code> — pages, assets, bytes, duration; stop cleanly.</li>
+</ol>
+<p>Then wire <code>presets.ts</code> so a user can pick a budget instead of specifying twelve
+fields.</p>
+<h2>Phase 6 — control: pause, resume, cancel</h2>
+<p>Add <code>activeJobControls</code> with <code>isPaused</code>, <code>isCancelled</code> and a
+<code>pausePromiseResolve</code>. The engine parks on that promise; <code>resume</code> resolves it.</p>
+<p><strong>Known inconsistency to fix, not copy:</strong> the <code>wget</code> strategy ignores these
+flags entirely. If you want pause to be uniform, either drop the wget strategy
+or implement it by sending <code>SIGSTOP</code>/<code>SIGCONT</code> to the child process.</p>
+<h2>Phase 7 — authentication</h2>
+<p>Two flows:</p>
+<ul>
+<li><strong>Automatic</strong> (<code>/api/mirror/[id]/auth-login</code>) — launch Chromium, detect
+credentials from page text, prefilled inputs, then known template defaults;
+fill, submit, poll for a session cookie; save <code>storageState</code>.</li>
+<li><strong>Manual</strong> (<code>/api/auth/login</code>) — launch, let the operator log in, snapshot.</li>
+</ul>
+<p>Persist snapshots as profiles (<code>/api/auth/profiles</code>) so later crawls can replay
+them via <code>authProfileId</code>.</p>
+<p>For offline preview of an authenticated SPA you also need the injected
+hydration script: seed the session cookie and <code>localStorage</code>, patch <code>fetch</code> to
+answer the session endpoint locally, and neutralise <code>history.pushState</code>
+redirects to <code>/login</code>.</p>
+<h2>Phase 8 — export</h2>
+<p>Write <code>server.js</code>, <code>serve.py</code>, <code>start.sh</code>, <code>start.bat</code> and a generated
+<code>README.md</code> into the mirror, then zip it. Cache the ZIP on disk.</p>
+<p>The launchers must be genuinely zero-dependency — standard library only. The
+value of the bundle is that the recipient installs nothing.</p>
+<h2>Phase 9 — analysis surface</h2>
+<p>Everything else is presentation over data you already have: overview stats,
+asset library with palette extraction, health score, network waterfall,
+manifest. All of it is directory walking plus extension classification, so
+cache aggressively (3–5 s TTLs) or these endpoints become the bottleneck.</p>
+<h2>Phase 10 — persistence</h2>
+<p>Move job, page, asset and error records into SQLite (<code>lib/db/schema.ts</code>) so
+<code>retry</code> and <code>manifest</code> survive a restart. Keep the in-memory store as the
+live-progress cache; do not try to make SQLite the hot path.</p>
+<h2>Things to do differently</h2>
+<p>If you are rebuilding rather than maintaining, these are the changes worth
+making early:</p>
+<ol>
+<li><strong>Real auth and per-user job ownership.</strong> The current model has none.</li>
+<li><strong><code>crypto.randomUUID()</code> job ids.</strong> Current ids are guessable.</li>
+<li><strong>Serve previews from a separate origin.</strong> The injected script currently
+runs in your app&#39;s origin.</li>
+<li><strong>One engine, not four.</strong> Four strategies means four sets of bugs. Pick the
+frontier engine and make the others thin adapters.</li>
+<li><strong>Stream results, not the filesystem.</strong> Progress is inferred by walking
+directories; the engine already knows the counts and should emit them.</li>
+<li><strong>Uniform pause/cancel.</strong> Make every strategy honour the control record.</li>
+<li><strong>Drop the third-party template special-cases.</strong> <code>vuexy</code>, <code>pixinvent</code> and
+<code>admin-template</code> string matches in the job router are scaffolding for one
+demo target; generalise them into a configurable &quot;known auth portals&quot; list.</li>
+</ol>
+</article>
+    <footer class="foot">
+      <a href="https://github.com/chaudharyvivek1/web-studio/blob/main/docs/05-recreation-guide.md">Edit docs/05-recreation-guide.md on GitHub</a>
+      <span>·</span>
+      <a href="https://github.com/chaudharyvivek1/web-studio/tree/main/docs">All docs in the repository</a>
+    </footer>
+  </main>
+</div>
+<script src="site/site.js" defer></script>
+</body>
+</html>

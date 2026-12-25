@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS /api/mirror/[id]/live/[[...path]] · WebStudio</title>
+<meta name="description" content="A self-hostable studio for capturing complete websites — including JavaScript-rendered single-page apps and password-protected dashboards — then browsing the capture, auditing what was fetched, and exporting it as a standalone bundle." />
+<link rel="stylesheet" href="site/site.css" />
+<script>try{var t=localStorage.getItem('docs-theme');document.documentElement.dataset.theme=(t==='light'||(!t&&matchMedia('(prefers-color-scheme: light)').matches))?'light':'dark';}catch(e){}</script>
+</head>
+<body data-page="api-27-get-api-mirror-id-live-path">
+<header class="top">
+  <a class="brand" href="index.html"><span class="dot"></span>WebStudio</a>
+  <span class="tagline">Mirror a website, inspect it live, and hand someone a folder that runs offline with no dependencies.</span>
+  <input id="q" type="search" placeholder="Filter pages…" aria-label="Filter pages" />
+  <a class="gh" href="https://github.com/chaudharyvivek1/web-studio" target="_blank" rel="noreferrer">GitHub ↗</a>
+  <button id="theme" type="button" aria-label="Toggle light and dark theme">◐</button>
+</header>
+<div class="layout">
+  <nav class="side" id="side"><div class="group" data-group="Home">
+  <p class="group-title">Home</p>
+  <ul><li><a href="docs-index.html" data-slug="docs-index">All pages</a></li><li><a href="index.html" data-slug="index">WebStudio</a></li></ul>
+</div>
+<div class="group" data-group="docs">
+  <p class="group-title">Docs</p>
+  <ul><li><a href="01-architecture.html" data-slug="01-architecture">Architecture</a></li><li><a href="02-crawl-lifecycle.html" data-slug="02-crawl-lifecycle">The crawl lifecycle</a></li><li><a href="03-data-model.html" data-slug="03-data-model">Data model</a></li><li><a href="04-security.html" data-slug="04-security">Security model</a></li><li><a href="05-recreation-guide.html" data-slug="05-recreation-guide">Recreation guide</a></li><li><a href="06-project-structure.html" data-slug="06-project-structure">Project structure</a></li><li><a href="07-auth-emulation.html" data-slug="07-auth-emulation">Auth emulation — cloning the login and sign-up journey</a></li><li><a href="08-endpoint-discovery.html" data-slug="08-endpoint-discovery">Endpoint discovery</a></li><li><a href="09-agent-build-guide.html" data-slug="09-agent-build-guide">Build guide for an AI agent</a></li><li><a href="10-troubleshooting.html" data-slug="10-troubleshooting">Troubleshooting</a></li><li><a href="11-live-proxy.html" data-slug="11-live-proxy">Live proxy — rendering the real site</a></li><li><a href="12-deployment.html" data-slug="12-deployment">Deployment</a></li><li><a href="readme.html" data-slug="readme">WebStudio documentation</a></li></ul>
+</div>
+<div class="group" data-group="api">
+  <p class="group-title">api</p>
+  <ul><li><a href="api-01-post-api-mirror.html" data-slug="api-01-post-api-mirror">POST /api/mirror</a></li><li><a href="api-02-get-api-mirror-id-progress.html" data-slug="api-02-get-api-mirror-id-progress">GET /api/mirror/[id]/progress</a></li><li><a href="api-03-get-api-mirror-id-overview.html" data-slug="api-03-get-api-mirror-id-overview">GET /api/mirror/[id]/overview</a></li><li><a href="api-04-get-api-mirror-id-assets.html" data-slug="api-04-get-api-mirror-id-assets">GET /api/mirror/[id]/assets</a></li><li><a href="api-05-get-api-mirror-id-files.html" data-slug="api-05-get-api-mirror-id-files">GET /api/mirror/[id]/files</a></li><li><a href="api-06-get-api-mirror-id-logs.html" data-slug="api-06-get-api-mirror-id-logs">GET /api/mirror/[id]/logs</a></li><li><a href="api-07-get-api-mirror-id-manifest.html" data-slug="api-07-get-api-mirror-id-manifest">GET /api/mirror/[id]/manifest</a></li><li><a href="api-08-get-api-mirror-id-network.html" data-slug="api-08-get-api-mirror-id-network">GET /api/mirror/[id]/network</a></li><li><a href="api-09-get-api-mirror-id-health.html" data-slug="api-09-get-api-mirror-id-health">GET /api/mirror/[id]/health</a></li><li><a href="api-10-get-api-mirror-id-preview-path.html" data-slug="api-10-get-api-mirror-id-preview-path">GET /api/mirror/[id]/preview/[[...path]]</a></li><li><a href="api-11-post-api-mirror-id-pause.html" data-slug="api-11-post-api-mirror-id-pause">POST /api/mirror/[id]/pause</a></li><li><a href="api-12-post-api-mirror-id-resume.html" data-slug="api-12-post-api-mirror-id-resume">POST /api/mirror/[id]/resume</a></li><li><a href="api-13-post-api-mirror-id-cancel.html" data-slug="api-13-post-api-mirror-id-cancel">POST /api/mirror/[id]/cancel</a></li><li><a href="api-14-post-api-mirror-id-retry.html" data-slug="api-14-post-api-mirror-id-retry">POST /api/mirror/[id]/retry</a></li><li><a href="api-15-post-api-mirror-id-auth-login.html" data-slug="api-15-post-api-mirror-id-auth-login">POST /api/mirror/[id]/auth-login</a></li><li><a href="api-16-get-api-download-id.html" data-slug="api-16-get-api-download-id">GET /api/download/[id]</a></li><li><a href="api-17-post-api-mirror-auth.html" data-slug="api-17-post-api-mirror-auth">POST /api/mirror/auth</a></li><li><a href="api-18-post-api-auth-login.html" data-slug="api-18-post-api-auth-login">POST /api/auth/login</a></li><li><a href="api-19-api-auth-session.html" data-slug="api-19-api-auth-session">GET /api/auth/session · POST /api/auth/session</a></li><li><a href="api-20-api-auth-nextauth.html" data-slug="api-20-api-auth-nextauth">GET|POST /api/auth/[...nextauth]</a></li><li><a href="api-21-api-auth-profiles.html" data-slug="api-21-api-auth-profiles">GET /api/auth/profiles · POST /api/auth/profiles</a></li><li><a href="api-22-delete-api-auth-profiles-id.html" data-slug="api-22-delete-api-auth-profiles-id">DELETE /api/auth/profiles/[id]</a></li><li><a href="api-23-get-api-github-stars.html" data-slug="api-23-get-api-github-stars">GET /api/github-stars</a></li><li><a href="api-24-middleware-asset-rewrite.html" data-slug="api-24-middleware-asset-rewrite">middleware.ts — asset rewrite middleware</a></li><li><a href="api-25-get-api-mirror-id-auth-flow.html" data-slug="api-25-get-api-mirror-id-auth-flow">GET /api/mirror/[id]/auth-flow</a></li><li><a href="api-26-get-api-mirror-id-endpoints.html" data-slug="api-26-get-api-mirror-id-endpoints">GET /api/mirror/[id]/endpoints</a></li><li><a href="api-27-get-api-mirror-id-live-path.html" data-slug="api-27-get-api-mirror-id-live-path">GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS /api/mirror/[id]/live/[[...path]]</a></li><li><a href="api-28-post-api-auth-access.html" data-slug="api-28-post-api-auth-access">GET|POST|DELETE /api/auth/access</a></li><li><a href="api.html" data-slug="api">API reference</a></li></ul>
+</div></nav>
+  <main class="content">
+    <p class="crumbs"><a href="index.html">WebStudio</a> / api</p>
+<article class="md"><h1><code>GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS /api/mirror/[id]/live/[[...path]]</code></h1>
+<blockquote>
+<p><strong>Source:</strong> <code>app/api/mirror/[id]/live/[[...path]]/route.ts</code> · <strong>Runtime:</strong> Node.js
+<strong>Auth:</strong> none · <strong>Route flag:</strong> <code>dynamic = &#39;force-dynamic&#39;</code></p>
+</blockquote>
+<h2>Purpose</h2>
+<p>A live reverse proxy for the mirrored target. Where
+<code>/api/mirror/[id]/preview/...</code> serves <em>captured files</em>, this route serves the
+<strong>real website</strong>, fetched on demand.</p>
+<p>It exists so the studio can render a page exactly as it is today — including
+pages that were never captured — and so that forms actually work. A <code>POST</code> to the
+site&#39;s own login form reaches the real server, the real <code>Set-Cookie</code> comes back,
+and the visitor ends up inside the real authenticated application.</p>
+<p>Full behaviour: <a href="11-live-proxy.html">../11-live-proxy.md</a>.</p>
+<h2>Request</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>location</th>
+<th>name</th>
+<th>type</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>path</td>
+<td><code>id</code></td>
+<td><code>string</code></td>
+<td>Job id; supplies the target hostname</td>
+</tr>
+<tr>
+<td>path</td>
+<td><code>path[]</code></td>
+<td><code>string[]</code></td>
+<td>Optional segments, mapped onto the target root</td>
+</tr>
+<tr>
+<td>query</td>
+<td>—</td>
+<td>—</td>
+<td>Forwarded verbatim to the target</td>
+</tr>
+</tbody></table></div>
+<p>The method is preserved, and the request body is forwarded for every non-<code>GET</code>
+method, so form submissions and JSON API calls both pass through.</p>
+<h3>Headers</h3>
+<p>Forwarded: everything end-to-end. Dropped and rebuilt: hop-by-hop headers,
+<code>Host</code>, <code>Content-Length</code>, <code>Accept-Encoding</code> (forced to <code>identity</code>), <code>Referer</code>,
+<code>Origin</code>, and <code>Cookie</code>.</p>
+<p><code>Cookie</code> is rebuilt from the incoming request, excluding WebStudio&#39;s own cookies
+(<code>webstudio_*</code>, <code>__Secure-next-auth*</code>, <code>next-auth.*</code>).</p>
+<h2>Behaviour</h2>
+<ol>
+<li><code>ensureJobExists(id)</code> → <code>404</code> plain text.</li>
+<li>Hostname must contain a dot → <code>400</code>; must not be private → <code>403</code>.</li>
+<li><code>dnsGuard(hostname)</code> → <code>403</code> with the reason when blocked.</li>
+<li>Upstream request with a 30-second timeout, <code>redirect: &#39;manual&#39;</code>.</li>
+<li>Redirect responses (<code>3xx</code>): <code>Location</code> is rewritten into the proxy when it
+points at the target host, and the status is passed through with no body.</li>
+<li>Normal responses: the body is buffered (25 MB cap → <code>413</code>), then
+<code>text/html</code> and <code>text/css</code> under 5 MB are rewritten.</li>
+<li>Every <code>Set-Cookie</code> is rewritten: <code>Domain</code> and <code>Secure</code> dropped, <code>Path</code> set to
+<code>/api/mirror/&lt;id&gt;/live/</code>, <code>SameSite=None</code> demoted to <code>Lax</code>.</li>
+<li><code>X-Frame-Options: ALLOWALL</code> and <code>Content-Security-Policy: frame-ancestors *</code>
+are set so the page can be framed.</li>
+</ol>
+<h2>Response</h2>
+<p>Whatever the target returned, with the status preserved. HTML is rewritten:
+root-relative and target-host URLs are pointed at the proxy prefix, a
+<code>&lt;base href&gt;</code> is injected, and a runtime patches <code>fetch</code> / <code>XMLHttpRequest</code> /
+<code>window.open</code> so client-side calls to root-relative paths also route through the
+proxy.</p>
+<h2>Errors</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>status</th>
+<th>body</th>
+<th>when</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>400</td>
+<td><code>Target hostname unavailable</code></td>
+<td>job has no usable hostname</td>
+</tr>
+<tr>
+<td>403</td>
+<td><code>Refusing to proxy a private address</code></td>
+<td>hostname is loopback / RFC1918</td>
+</tr>
+<tr>
+<td>403</td>
+<td><code>Security check blocked: &lt;reason&gt;</code></td>
+<td>DNS guard rejected the host</td>
+</tr>
+<tr>
+<td>404</td>
+<td><code>Job not found</code></td>
+<td>unknown id</td>
+</tr>
+<tr>
+<td>413</td>
+<td><code>Live response exceeded the size limit</code></td>
+<td>body larger than 25 MB</td>
+</tr>
+<tr>
+<td>502</td>
+<td><code>Live fetch failed: &lt;message&gt;</code></td>
+<td>upstream unreachable or timed out</td>
+</tr>
+</tbody></table></div>
+<h2>Reimplementation notes</h2>
+<ul>
+<li>Cookies are the hardest part. A cookie scoped to <code>Domain=.odoo.com</code> is
+silently discarded by the browser on a localhost origin, and a <code>Secure</code> cookie
+is discarded over plain http. Stripping both is what makes login work locally —
+and is also why live mode must not be used as a security boundary.</li>
+<li>Rewrite order is load-bearing: root-relative rules run before the
+absolute-host rule, or absolute URLs get prefixed twice. See the verification
+table in <a href="11-live-proxy.html">../11-live-proxy.md</a>.</li>
+<li>This route is a far more attractive SSRF target than the file server. Read
+<a href="04-security.html">../04-security.md</a> before exposing it publicly.</li>
+</ul>
+</article>
+    <footer class="foot">
+      <a href="https://github.com/chaudharyvivek1/web-studio/blob/main/docs/api/27-get-api-mirror-id-live-path.md">Edit docs/api/27-get-api-mirror-id-live-path.md on GitHub</a>
+      <span>·</span>
+      <a href="https://github.com/chaudharyvivek1/web-studio/tree/main/docs">All docs in the repository</a>
+    </footer>
+  </main>
+</div>
+<script src="site/site.js" defer></script>
+</body>
+</html>

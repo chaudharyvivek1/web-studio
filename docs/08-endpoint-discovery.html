@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Endpoint discovery · WebStudio</title>
+<meta name="description" content="A self-hostable studio for capturing complete websites — including JavaScript-rendered single-page apps and password-protected dashboards — then browsing the capture, auditing what was fetched, and exporting it as a standalone bundle." />
+<link rel="stylesheet" href="site/site.css" />
+<script>try{var t=localStorage.getItem('docs-theme');document.documentElement.dataset.theme=(t==='light'||(!t&&matchMedia('(prefers-color-scheme: light)').matches))?'light':'dark';}catch(e){}</script>
+</head>
+<body data-page="08-endpoint-discovery">
+<header class="top">
+  <a class="brand" href="index.html"><span class="dot"></span>WebStudio</a>
+  <span class="tagline">Mirror a website, inspect it live, and hand someone a folder that runs offline with no dependencies.</span>
+  <input id="q" type="search" placeholder="Filter pages…" aria-label="Filter pages" />
+  <a class="gh" href="https://github.com/chaudharyvivek1/web-studio" target="_blank" rel="noreferrer">GitHub ↗</a>
+  <button id="theme" type="button" aria-label="Toggle light and dark theme">◐</button>
+</header>
+<div class="layout">
+  <nav class="side" id="side"><div class="group" data-group="Home">
+  <p class="group-title">Home</p>
+  <ul><li><a href="docs-index.html" data-slug="docs-index">All pages</a></li><li><a href="index.html" data-slug="index">WebStudio</a></li></ul>
+</div>
+<div class="group" data-group="docs">
+  <p class="group-title">Docs</p>
+  <ul><li><a href="01-architecture.html" data-slug="01-architecture">Architecture</a></li><li><a href="02-crawl-lifecycle.html" data-slug="02-crawl-lifecycle">The crawl lifecycle</a></li><li><a href="03-data-model.html" data-slug="03-data-model">Data model</a></li><li><a href="04-security.html" data-slug="04-security">Security model</a></li><li><a href="05-recreation-guide.html" data-slug="05-recreation-guide">Recreation guide</a></li><li><a href="06-project-structure.html" data-slug="06-project-structure">Project structure</a></li><li><a href="07-auth-emulation.html" data-slug="07-auth-emulation">Auth emulation — cloning the login and sign-up journey</a></li><li><a href="08-endpoint-discovery.html" data-slug="08-endpoint-discovery">Endpoint discovery</a></li><li><a href="09-agent-build-guide.html" data-slug="09-agent-build-guide">Build guide for an AI agent</a></li><li><a href="10-troubleshooting.html" data-slug="10-troubleshooting">Troubleshooting</a></li><li><a href="11-live-proxy.html" data-slug="11-live-proxy">Live proxy — rendering the real site</a></li><li><a href="12-deployment.html" data-slug="12-deployment">Deployment</a></li><li><a href="readme.html" data-slug="readme">WebStudio documentation</a></li></ul>
+</div>
+<div class="group" data-group="api">
+  <p class="group-title">api</p>
+  <ul><li><a href="api-01-post-api-mirror.html" data-slug="api-01-post-api-mirror">POST /api/mirror</a></li><li><a href="api-02-get-api-mirror-id-progress.html" data-slug="api-02-get-api-mirror-id-progress">GET /api/mirror/[id]/progress</a></li><li><a href="api-03-get-api-mirror-id-overview.html" data-slug="api-03-get-api-mirror-id-overview">GET /api/mirror/[id]/overview</a></li><li><a href="api-04-get-api-mirror-id-assets.html" data-slug="api-04-get-api-mirror-id-assets">GET /api/mirror/[id]/assets</a></li><li><a href="api-05-get-api-mirror-id-files.html" data-slug="api-05-get-api-mirror-id-files">GET /api/mirror/[id]/files</a></li><li><a href="api-06-get-api-mirror-id-logs.html" data-slug="api-06-get-api-mirror-id-logs">GET /api/mirror/[id]/logs</a></li><li><a href="api-07-get-api-mirror-id-manifest.html" data-slug="api-07-get-api-mirror-id-manifest">GET /api/mirror/[id]/manifest</a></li><li><a href="api-08-get-api-mirror-id-network.html" data-slug="api-08-get-api-mirror-id-network">GET /api/mirror/[id]/network</a></li><li><a href="api-09-get-api-mirror-id-health.html" data-slug="api-09-get-api-mirror-id-health">GET /api/mirror/[id]/health</a></li><li><a href="api-10-get-api-mirror-id-preview-path.html" data-slug="api-10-get-api-mirror-id-preview-path">GET /api/mirror/[id]/preview/[[...path]]</a></li><li><a href="api-11-post-api-mirror-id-pause.html" data-slug="api-11-post-api-mirror-id-pause">POST /api/mirror/[id]/pause</a></li><li><a href="api-12-post-api-mirror-id-resume.html" data-slug="api-12-post-api-mirror-id-resume">POST /api/mirror/[id]/resume</a></li><li><a href="api-13-post-api-mirror-id-cancel.html" data-slug="api-13-post-api-mirror-id-cancel">POST /api/mirror/[id]/cancel</a></li><li><a href="api-14-post-api-mirror-id-retry.html" data-slug="api-14-post-api-mirror-id-retry">POST /api/mirror/[id]/retry</a></li><li><a href="api-15-post-api-mirror-id-auth-login.html" data-slug="api-15-post-api-mirror-id-auth-login">POST /api/mirror/[id]/auth-login</a></li><li><a href="api-16-get-api-download-id.html" data-slug="api-16-get-api-download-id">GET /api/download/[id]</a></li><li><a href="api-17-post-api-mirror-auth.html" data-slug="api-17-post-api-mirror-auth">POST /api/mirror/auth</a></li><li><a href="api-18-post-api-auth-login.html" data-slug="api-18-post-api-auth-login">POST /api/auth/login</a></li><li><a href="api-19-api-auth-session.html" data-slug="api-19-api-auth-session">GET /api/auth/session · POST /api/auth/session</a></li><li><a href="api-20-api-auth-nextauth.html" data-slug="api-20-api-auth-nextauth">GET|POST /api/auth/[...nextauth]</a></li><li><a href="api-21-api-auth-profiles.html" data-slug="api-21-api-auth-profiles">GET /api/auth/profiles · POST /api/auth/profiles</a></li><li><a href="api-22-delete-api-auth-profiles-id.html" data-slug="api-22-delete-api-auth-profiles-id">DELETE /api/auth/profiles/[id]</a></li><li><a href="api-23-get-api-github-stars.html" data-slug="api-23-get-api-github-stars">GET /api/github-stars</a></li><li><a href="api-24-middleware-asset-rewrite.html" data-slug="api-24-middleware-asset-rewrite">middleware.ts — asset rewrite middleware</a></li><li><a href="api-25-get-api-mirror-id-auth-flow.html" data-slug="api-25-get-api-mirror-id-auth-flow">GET /api/mirror/[id]/auth-flow</a></li><li><a href="api-26-get-api-mirror-id-endpoints.html" data-slug="api-26-get-api-mirror-id-endpoints">GET /api/mirror/[id]/endpoints</a></li><li><a href="api-27-get-api-mirror-id-live-path.html" data-slug="api-27-get-api-mirror-id-live-path">GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS /api/mirror/[id]/live/[[...path]]</a></li><li><a href="api-28-post-api-auth-access.html" data-slug="api-28-post-api-auth-access">GET|POST|DELETE /api/auth/access</a></li><li><a href="api.html" data-slug="api">API reference</a></li></ul>
+</div></nav>
+  <main class="content">
+    <p class="crumbs"><a href="index.html">WebStudio</a> / docs</p>
+<article class="md"><h1>Endpoint discovery</h1>
+<h2>Why this exists</h2>
+<p>A mirror tells you what a site <em>looked like</em>. It does not tell you what the site
+<em>does</em>. To rebuild an application — rather than archive it — you need the
+contract: which endpoints exist, which verb each takes, and which ones the
+crawler never reached because they sit behind a login.</p>
+<p><code>GET /api/mirror/[id]/endpoints</code> answers that.</p>
+<h2>Three merged sources</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>source</th>
+<th>what it contributes</th>
+<th>label in the UI</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>manifest.json</code> → <code>resources[]</code></td>
+<td>endpoints the crawler actually fetched, with real status and content type</td>
+<td><strong>fetched</strong></td>
+</tr>
+<tr>
+<td><code>manifest.json</code> → <code>apiCatalog.endpoints[]</code></td>
+<td>the v3 engine&#39;s recorded XHR/fetch traffic</td>
+<td><strong>recorded</strong></td>
+</tr>
+<tr>
+<td>captured <code>.js</code>, <code>.mjs</code>, <code>.cjs</code>, <code>.html</code></td>
+<td>endpoint string literals, including ones never fetched</td>
+<td><strong>referenced</strong></td>
+</tr>
+</tbody></table></div>
+<p>The third source is the valuable one. A <code>POST /api/orders</code> that only fires when
+a user clicks <em>Checkout</em> never appears in the manifest — but its path is sitting
+in the bundle. That is the route you need in order to rebuild the checkout.</p>
+<h2>Normalisation</h2>
+<p>Before grouping, every candidate is normalised:</p>
+<ol>
+<li>Drop <code>data:</code>, <code>blob:</code>, <code>mailto:</code>, <code>tel:</code>, <code>javascript:</code> and protocol-relative
+(<code>//host/…</code>) values.</li>
+<li>Strip the origin — <code>https://example.com/api/x</code> becomes <code>/api/x</code>.</li>
+<li>Drop the query string and fragment, so <code>?page=1</code> and <code>?page=2</code> collapse into
+one entry.</li>
+<li>Ensure a leading <code>/</code>; reject <code>/</code> itself and anything over 200 characters.</li>
+</ol>
+<p>Entries are keyed on <code>METHOD path</code>, so <code>GET /api/x</code> and <code>POST /api/x</code> stay
+distinct, and repeated sightings increment <code>hits</code>.</p>
+<h2>Verb inference</h2>
+<p>For literals found in scripts the verb is inferred from the nearest call site.
+Each hint pattern is matched inside a <strong>60-character window immediately before</strong>
+the literal, and the match with the greatest absolute position wins:</p>
+<pre><code>POST    axios.post(  |  method: &#39;POST&#39;
+PUT     axios.put(   |  method: &#39;PUT&#39;
+PATCH   axios.patch( |  method: &#39;PATCH&#39;
+DELETE  axios.delete(|  method: &#39;DELETE&#39;
+GET     axios.get(   |  method: &#39;GET&#39;
+</code></pre>
+<p>Default is <code>GET</code>.</p>
+<p>The nearest-match rule matters. An earlier implementation tested each pattern
+over a 120-character window and broke out on the first match, which labelled a
+later <code>api.get(&#39;/api/users/42/profile&#39;)</code> as <code>POST</code> because an unrelated
+<code>axios.post(...)</code> happened to sit inside the window. If you touch this code,
+keep the nearest-wins behaviour and keep the window short — roughly one
+statement.</p>
+<p>Manifest and catalogue entries carry a real method, so they are never inferred.</p>
+<h2>Output</h2>
+<pre><code class="language-json">{
+  &quot;total&quot;: 8,
+  &quot;discoveredAt&quot;: 1793526608308,
+  &quot;endpoints&quot;: [
+    {
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;path&quot;: &quot;/api/cart&quot;,
+      &quot;source&quot;: &quot;manifest&quot;,
+      &quot;hits&quot;: 1,
+      &quot;contentType&quot;: &quot;application/json&quot;,
+      &quot;status&quot;: 201,
+      &quot;parameterised&quot;: false
+    },
+    {
+      &quot;method&quot;: &quot;GET&quot;,
+      &quot;path&quot;: &quot;/api/users/42/profile&quot;,
+      &quot;source&quot;: &quot;script&quot;,
+      &quot;hits&quot;: 1,
+      &quot;sample&quot;: &quot;assets/app.js&quot;,
+      &quot;parameterised&quot;: true
+    }
+  ],
+  &quot;summary&quot;: {
+    &quot;byMethod&quot;: { &quot;GET&quot;: 5, &quot;POST&quot;: 3 },
+    &quot;bySource&quot;: { &quot;script&quot;: 6, &quot;manifest&quot;: 2 },
+    &quot;apiLike&quot;: 8
+  },
+  &quot;notes&quot;: []
+}
+</code></pre>
+<p><code>parameterised</code> is true when the path contains <code>/:\w+</code>, <code>/{...}</code>, a long numeric
+segment or a long hex segment — i.e. the entry is a template for many concrete
+URLs rather than one resource.</p>
+<p><code>summary.apiLike</code> counts paths matching
+<code>/(api|rest|graphql|v\d+|rpc|trpc)/</code>, which is a better &quot;how much of this is a
+real API&quot; signal than the raw total.</p>
+<h2>Limits</h2>
+<ul>
+<li>Only 300 files are scanned, each capped at 512 KB. A huge bundle may hide
+endpoints beyond the cut; raise <code>MAX_SCAN_FILES</code> if you need to.</li>
+<li>Minified bundles that build URLs by concatenation
+(<code>&#39;/api/&#39; + version + &#39;/users&#39;</code>) are not detected.</li>
+<li>GraphQL is reported as the single <code>/graphql</code> path; operations are not
+enumerated.</li>
+<li>The result is cached in-process for 30 seconds; <code>?refresh=true</code> bypasses it.</li>
+</ul>
+<h2>Using it to rebuild the app layer</h2>
+<ol>
+<li>Start from <strong>referenced</strong> entries — they are the routes you have no capture
+for.</li>
+<li>Collapse <code>parameterised</code> entries into route patterns (<code>/api/users/:id/profile</code>).</li>
+<li>For each, decide: does it need a captured response, or can it be stubbed?</li>
+<li>Pair with <a href="07-auth-emulation.html">07-auth-emulation.md</a> so the routes that
+require a session are actually reachable in the clone.</li>
+</ol>
+</article>
+    <footer class="foot">
+      <a href="https://github.com/chaudharyvivek1/web-studio/blob/main/docs/08-endpoint-discovery.md">Edit docs/08-endpoint-discovery.md on GitHub</a>
+      <span>·</span>
+      <a href="https://github.com/chaudharyvivek1/web-studio/tree/main/docs">All docs in the repository</a>
+    </footer>
+  </main>
+</div>
+<script src="site/site.js" defer></script>
+</body>
+</html>

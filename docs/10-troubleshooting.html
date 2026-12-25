@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Troubleshooting · WebStudio</title>
+<meta name="description" content="A self-hostable studio for capturing complete websites — including JavaScript-rendered single-page apps and password-protected dashboards — then browsing the capture, auditing what was fetched, and exporting it as a standalone bundle." />
+<link rel="stylesheet" href="site/site.css" />
+<script>try{var t=localStorage.getItem('docs-theme');document.documentElement.dataset.theme=(t==='light'||(!t&&matchMedia('(prefers-color-scheme: light)').matches))?'light':'dark';}catch(e){}</script>
+</head>
+<body data-page="10-troubleshooting">
+<header class="top">
+  <a class="brand" href="index.html"><span class="dot"></span>WebStudio</a>
+  <span class="tagline">Mirror a website, inspect it live, and hand someone a folder that runs offline with no dependencies.</span>
+  <input id="q" type="search" placeholder="Filter pages…" aria-label="Filter pages" />
+  <a class="gh" href="https://github.com/chaudharyvivek1/web-studio" target="_blank" rel="noreferrer">GitHub ↗</a>
+  <button id="theme" type="button" aria-label="Toggle light and dark theme">◐</button>
+</header>
+<div class="layout">
+  <nav class="side" id="side"><div class="group" data-group="Home">
+  <p class="group-title">Home</p>
+  <ul><li><a href="docs-index.html" data-slug="docs-index">All pages</a></li><li><a href="index.html" data-slug="index">WebStudio</a></li></ul>
+</div>
+<div class="group" data-group="docs">
+  <p class="group-title">Docs</p>
+  <ul><li><a href="01-architecture.html" data-slug="01-architecture">Architecture</a></li><li><a href="02-crawl-lifecycle.html" data-slug="02-crawl-lifecycle">The crawl lifecycle</a></li><li><a href="03-data-model.html" data-slug="03-data-model">Data model</a></li><li><a href="04-security.html" data-slug="04-security">Security model</a></li><li><a href="05-recreation-guide.html" data-slug="05-recreation-guide">Recreation guide</a></li><li><a href="06-project-structure.html" data-slug="06-project-structure">Project structure</a></li><li><a href="07-auth-emulation.html" data-slug="07-auth-emulation">Auth emulation — cloning the login and sign-up journey</a></li><li><a href="08-endpoint-discovery.html" data-slug="08-endpoint-discovery">Endpoint discovery</a></li><li><a href="09-agent-build-guide.html" data-slug="09-agent-build-guide">Build guide for an AI agent</a></li><li><a href="10-troubleshooting.html" data-slug="10-troubleshooting">Troubleshooting</a></li><li><a href="11-live-proxy.html" data-slug="11-live-proxy">Live proxy — rendering the real site</a></li><li><a href="12-deployment.html" data-slug="12-deployment">Deployment</a></li><li><a href="readme.html" data-slug="readme">WebStudio documentation</a></li></ul>
+</div>
+<div class="group" data-group="api">
+  <p class="group-title">api</p>
+  <ul><li><a href="api-01-post-api-mirror.html" data-slug="api-01-post-api-mirror">POST /api/mirror</a></li><li><a href="api-02-get-api-mirror-id-progress.html" data-slug="api-02-get-api-mirror-id-progress">GET /api/mirror/[id]/progress</a></li><li><a href="api-03-get-api-mirror-id-overview.html" data-slug="api-03-get-api-mirror-id-overview">GET /api/mirror/[id]/overview</a></li><li><a href="api-04-get-api-mirror-id-assets.html" data-slug="api-04-get-api-mirror-id-assets">GET /api/mirror/[id]/assets</a></li><li><a href="api-05-get-api-mirror-id-files.html" data-slug="api-05-get-api-mirror-id-files">GET /api/mirror/[id]/files</a></li><li><a href="api-06-get-api-mirror-id-logs.html" data-slug="api-06-get-api-mirror-id-logs">GET /api/mirror/[id]/logs</a></li><li><a href="api-07-get-api-mirror-id-manifest.html" data-slug="api-07-get-api-mirror-id-manifest">GET /api/mirror/[id]/manifest</a></li><li><a href="api-08-get-api-mirror-id-network.html" data-slug="api-08-get-api-mirror-id-network">GET /api/mirror/[id]/network</a></li><li><a href="api-09-get-api-mirror-id-health.html" data-slug="api-09-get-api-mirror-id-health">GET /api/mirror/[id]/health</a></li><li><a href="api-10-get-api-mirror-id-preview-path.html" data-slug="api-10-get-api-mirror-id-preview-path">GET /api/mirror/[id]/preview/[[...path]]</a></li><li><a href="api-11-post-api-mirror-id-pause.html" data-slug="api-11-post-api-mirror-id-pause">POST /api/mirror/[id]/pause</a></li><li><a href="api-12-post-api-mirror-id-resume.html" data-slug="api-12-post-api-mirror-id-resume">POST /api/mirror/[id]/resume</a></li><li><a href="api-13-post-api-mirror-id-cancel.html" data-slug="api-13-post-api-mirror-id-cancel">POST /api/mirror/[id]/cancel</a></li><li><a href="api-14-post-api-mirror-id-retry.html" data-slug="api-14-post-api-mirror-id-retry">POST /api/mirror/[id]/retry</a></li><li><a href="api-15-post-api-mirror-id-auth-login.html" data-slug="api-15-post-api-mirror-id-auth-login">POST /api/mirror/[id]/auth-login</a></li><li><a href="api-16-get-api-download-id.html" data-slug="api-16-get-api-download-id">GET /api/download/[id]</a></li><li><a href="api-17-post-api-mirror-auth.html" data-slug="api-17-post-api-mirror-auth">POST /api/mirror/auth</a></li><li><a href="api-18-post-api-auth-login.html" data-slug="api-18-post-api-auth-login">POST /api/auth/login</a></li><li><a href="api-19-api-auth-session.html" data-slug="api-19-api-auth-session">GET /api/auth/session · POST /api/auth/session</a></li><li><a href="api-20-api-auth-nextauth.html" data-slug="api-20-api-auth-nextauth">GET|POST /api/auth/[...nextauth]</a></li><li><a href="api-21-api-auth-profiles.html" data-slug="api-21-api-auth-profiles">GET /api/auth/profiles · POST /api/auth/profiles</a></li><li><a href="api-22-delete-api-auth-profiles-id.html" data-slug="api-22-delete-api-auth-profiles-id">DELETE /api/auth/profiles/[id]</a></li><li><a href="api-23-get-api-github-stars.html" data-slug="api-23-get-api-github-stars">GET /api/github-stars</a></li><li><a href="api-24-middleware-asset-rewrite.html" data-slug="api-24-middleware-asset-rewrite">middleware.ts — asset rewrite middleware</a></li><li><a href="api-25-get-api-mirror-id-auth-flow.html" data-slug="api-25-get-api-mirror-id-auth-flow">GET /api/mirror/[id]/auth-flow</a></li><li><a href="api-26-get-api-mirror-id-endpoints.html" data-slug="api-26-get-api-mirror-id-endpoints">GET /api/mirror/[id]/endpoints</a></li><li><a href="api-27-get-api-mirror-id-live-path.html" data-slug="api-27-get-api-mirror-id-live-path">GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS /api/mirror/[id]/live/[[...path]]</a></li><li><a href="api-28-post-api-auth-access.html" data-slug="api-28-post-api-auth-access">GET|POST|DELETE /api/auth/access</a></li><li><a href="api.html" data-slug="api">API reference</a></li></ul>
+</div></nav>
+  <main class="content">
+    <p class="crumbs"><a href="index.html">WebStudio</a> / docs</p>
+<article class="md"><h1>Troubleshooting</h1>
+<p>Every entry is a failure that has actually happened, with the cause and the fix.
+If you hit something not listed here, the fastest diagnosis is usually to read
+the module named in the error against the contract table in
+<a href="09-agent-build-guide.html">09-agent-build-guide.md</a>.</p>
+<hr>
+<h2>Install and setup</h2>
+<h3><code>npm install</code> fails with <code>node-gyp</code> / &quot;Could not find any Visual Studio installation&quot;</h3>
+<p><strong>This is the most common failure and it is not your mistake.</strong></p>
+<pre><code>npm error path .../node_modules/better-sqlite3
+npm error command failed
+npm error command C:\WINDOWS\system32\cmd.exe /d /s /c node-gyp rebuild
+npm error gyp ERR! find VS You need to install the latest version of Visual Studio
+npm error gyp ERR! find VS including the &quot;Desktop development with C++&quot; workload.
+</code></pre>
+<p><strong>Cause.</strong> <code>better-sqlite3@13</code> ships prebuilt binaries inside its tarball
+(<code>prebuilds/win32-x64.node</code>, <code>prebuilds/linux-x64.node</code>, and so on) and loads
+them directly from <code>lib/&lt;platform&gt;-&lt;arch&gt;.js</code>. <strong>No compiler is needed.</strong> But the
+package also ships a <code>binding.gyp</code> and declares no <code>install</code> script, and npm&#39;s
+documented behaviour is:</p>
+<blockquote>
+<p>If there is a <code>binding.gyp</code> file in the root of your package and you have not
+defined an <code>install</code> or <code>preinstall</code> script, npm will default the install
+command to compile using node-gyp.</p>
+</blockquote>
+<p>So npm compiles something that does not need compiling, and fails wherever MSVC
+is absent. The install then aborts before linking <code>next</code>, which is why the next
+command also fails:</p>
+<pre><code>&#39;next&#39; is not recognized as an internal or external command
+</code></pre>
+<p><strong>Fix.</strong></p>
+<pre><code class="language-bash">npm run setup
+</code></pre>
+<p>which expands to:</p>
+<pre><code class="language-bash">npm install --ignore-scripts --no-audit --no-fund
+npx playwright install chromium chromium-headless-shell
+</code></pre>
+<p>Or do it by hand:</p>
+<pre><code class="language-bash">npm install --ignore-scripts
+npx playwright install chromium chromium-headless-shell
+npm run dev
+</code></pre>
+<p><strong>Why <code>--ignore-scripts</code> is safe here.</strong> Only three packages in the tree declare
+install scripts: the project&#39;s own <code>postinstall</code> (the Playwright browser
+download, which <code>setup</code> runs explicitly), <code>sharp</code>, and <code>unrs-resolver</code>. Both of
+the latter ship their native binaries as optional platform packages —
+<code>@img/sharp-win32-x64</code>, <code>@unrs/resolver-binding-win32-x64-msvc</code>, and equivalents
+for every other platform — so their install scripts are fallbacks, not
+requirements.</p>
+<p><strong>If you would rather compile it properly</strong>, install Visual Studio Build Tools
+with the &quot;Desktop development with C++&quot; workload. It works, it is just a
+multi-gigabyte download to produce a binary you already had.</p>
+<h3><code>EBUSY</code> / <code>EPERM</code> during install, &quot;Failed to remove some directories&quot;</h3>
+<pre><code>npm warn cleanup Error: EPERM: operation not permitted, rmdir
+  &#39;...\node_modules\crc32-stream\node_modules\readable-stream\lib\ours&#39;
+</code></pre>
+<p>A previous, interrupted install left folders locked — usually by an editor, a
+terminal, an antivirus scan or a running dev server.</p>
+<pre><code class="language-powershell"># PowerShell
+Remove-Item -Recurse -Force node_modules -ErrorAction SilentlyContinue
+npm run setup
+</code></pre>
+<pre><code class="language-cmd">:: cmd.exe
+rmdir /s /q node_modules
+npm run setup
+</code></pre>
+<p>If the removal still complains, close editors and terminals pointed at the
+folder, stop any <code>next dev</code>, and retry. A reboot clears the rest.</p>
+<h3><code>npm run i</code> — &quot;Missing script: i&quot;</h3>
+<p>There is no <code>i</code> script. The command is <code>npm run setup</code> (or <code>npm install</code>).</p>
+<h3>Native module crashes at runtime, or <code>NODE_MODULE_VERSION</code> mismatch</h3>
+<p><code>better-sqlite3@13</code> declares <code>engines: { node: &quot;&gt;=22&quot; }</code>. On Node 20 it installs
+and then segfaults when the database is first opened.</p>
+<pre><code class="language-bash">node -v     # must be v22 or newer
+</code></pre>
+<p>Do not solve a broken install by downgrading Node — that trades a build error
+for a runtime crash.</p>
+<h3>Port 3000 already in use</h3>
+<pre><code class="language-bash">PORT=3001 npm run dev          # macOS / Linux
+$env:PORT=3001; npm run dev    # PowerShell
+</code></pre>
+<hr>
+<h3>Everything returns 503 &quot;running in production without WEBSTUDIO_ACCESS_TOKEN&quot;</h3>
+<p>You are in production mode with no access token. That is a deliberate fail-closed
+default, not a bug.</p>
+<pre><code class="language-bash">WEBSTUDIO_ACCESS_TOKEN=$(openssl rand -hex 24)
+</code></pre>
+<p>Then restart. Set <code>WEBSTUDIO_ALLOW_OPEN=1</code> only if the instance genuinely is not
+reachable by anyone else.</p>
+<h3>Locked out — I set a token and cannot get in</h3>
+<p>Go to <code>/login</code> and paste the exact value of <code>WEBSTUDIO_ACCESS_TOKEN</code>. It must be
+at least 8 characters or it is treated as unset. Sessions last seven days;
+rotating the token invalidates every existing session, so sign in again.</p>
+<p>If <code>/login</code> itself redirects in a loop, <code>NODE_ENV=production</code> with a short token
+is the usual cause — check the token length.</p>
+<h3>Every API call returns 401 but the pages load</h3>
+<p>The cookie is <code>Secure</code> in production, so it is not sent over plain <code>http</code>. Terminate
+TLS in front of the app, or run with <code>NODE_ENV=development</code> locally.</p>
+<h3>Stored auth profiles stop working after a deploy</h3>
+<p><code>WEBSTUDIO_SECRET</code> changed. Sealed values cannot be opened with a different key —
+they return empty rather than throwing. Re-capture the session, and keep the
+secret stable.</p>
+<h3>Jobs 404 after a redeploy</h3>
+<p><code>WEBSTUDIO_DATA_DIR</code> / <code>WEBSTUDIO_DOWNLOAD_DIR</code> are not on a mounted volume, so the
+container filesystem was discarded. See
+<a href="12-deployment.html">12-deployment.md</a>.</p>
+<h2>Running</h2>
+<h3>The dev server starts but every job 404s</h3>
+<p>A route skipped <code>ensureJobExists(id)</code>. The in-memory job map does not survive a
+restart or a serverless cold start; that helper rehydrates from <code>job.json</code>. It is
+invariant 2.2 in <a href="09-agent-build-guide.html">09-agent-build-guide.md</a>.</p>
+<h3>The studio loads but tabs are empty</h3>
+<p>The analysis routes derive everything by walking the mirror directory. If
+<code>resolveTargetDir()</code> cannot find it, they return empty results rather than an
+error. Check that <code>&lt;base&gt;/&lt;jobId&gt;/</code> actually contains files, and that no route
+built its own path instead of using <code>lib/resolveDir.ts</code> (invariant 2.1).</p>
+<h3>A crawl never finishes</h3>
+<ul>
+<li><code>wget</code> jobs are killed at 20 minutes by design.</li>
+<li>The queue engine stops cleanly when <code>limits</code> (<code>maxPages</code>, <code>maxAssets</code>,
+<code>maxSizeGb</code>, <code>maxDurationMin</code>) are exhausted — a stopped job is not a failed
+one; check the log tail.</li>
+<li><code>pause</code> only works for the queue engine. The <code>wget</code> strategy ignores job
+controls; that is a documented limitation, not a bug to chase.</li>
+</ul>
+<hr>
+<h2>Preview</h2>
+<h3>White screen inside the iframe</h3>
+<p>Almost always the asset rewrite. A mirrored SPA requests <code>/_next/...</code> or
+<code>/assets/...</code> from <em>your</em> origin. <code>middleware.ts</code> rewrites those into the preview
+route, resolving the job id from the <code>Referer</code> first and the
+<code>webstudio_preview_id</code> cookie second. If a proxy strips <code>Referer</code>, the cookie is
+the fallback — confirm it is being set by the preview route.</p>
+<h3>A JavaScript chunk returns HTML and the console reports a syntax error</h3>
+<p>The SPA fallback is running before the static-asset search. Order the tiers as
+listed in <a href="07-auth-emulation.html">07-auth-emulation.md</a> and
+<a href="09-agent-build-guide.html">09-agent-build-guide.md</a> §2.5: the SPA fallback must be
+<strong>last</strong>.</p>
+<h3>The mirror shows the wrong page for <code>/</code></h3>
+<p>A captured ISP or Google 404 page was saved as <code>index.html</code> and is shadowing the
+real page. The corrupt-entry guard should detect it (<code>&lt;title&gt;Error 404</code>,
+<code>404. That&#39;s an error</code>, <code>af-error-container</code>) and unlink it. If it persists,
+delete that file by hand and reload.</p>
+<h3>Fonts or modules fail to load with a MIME error</h3>
+<p><code>mime-types</code> gets <code>.mjs</code>, <code>.woff2</code> and <code>.webp</code> wrong in ways that break ES
+modules and font loading. The preview route has an explicit <code>MIME_OVERRIDES</code>
+table for exactly this; add the extension there rather than patching callers.</p>
+<h3>The preview is blank or half-rendered</h3>
+<p>You are looking at <strong>Snapshot</strong> mode — the captured files. A JavaScript-heavy
+site mid-crawl, or a page the crawler never reached, renders as an empty shell.
+That is the honest state of a partial capture, not a failure.</p>
+<p>Switch the preview panel to <strong>Live</strong> to proxy the real site instead. If Live is
+also blank, the target is unreachable from the server, blocking the request, or
+exceeded the 25 MB cap — the response will say which.</p>
+<h3>Live mode loads the page but clicking a link goes to a localhost 404</h3>
+<p>An SPA changed the URL with <code>history.pushState</code>, which is not rewritten. Reload
+the page from the live root, or use Snapshot mode for offline-accurate
+navigation. See <a href="11-live-proxy.html">11-live-proxy.md</a>.</p>
+<h3>Live mode: I sign in but I am not signed in on the next page</h3>
+<p>Cookies. <code>Set-Cookie</code> is rewritten to drop <code>Domain</code> and <code>Secure</code> and to scope
+<code>Path</code> to the proxy prefix — if the site sets its session on a <em>different</em>
+subdomain, or via JavaScript with <code>document.cookie</code> on an explicit domain, the
+rewrite will not catch it. Check the browser&#39;s cookie list for the localhost
+origin.</p>
+<h3>The preview shows a spinner that never resolves</h3>
+<p>That is the live holding page served while <code>status === &#39;downloading&#39;</code>. If the job
+is actually finished, the status never flipped — check that the completion marker
+(<code>Crawl completed</code> / <code>Offline mirror bundle ready</code>) reached <code>crawl_logs.txt</code>, or
+that <code>wget</code> exited with files on disk.</p>
+<hr>
+<h2>Auth emulation</h2>
+<h3>The mirrored site opens already logged in</h3>
+<p>The legacy hydration script seeds a session at parse time. The auth runtime
+clears it on <code>DOMContentLoaded</code> when no local session exists. If the site still
+opens logged in, the runtime was not injected — check that
+<code>GET /api/mirror/&lt;id&gt;/auth-flow</code> returns <code>hasAuth: true</code>.</p>
+<h3>Login submits twice, or redirects to two different places</h3>
+<p>The auth runtime must be injected <em>before</em> the legacy hydration script in the
+document. Because each <code>&lt;head&gt;</code> replacement inserts immediately after the opening
+tag, that means its replacement line must come <strong>after</strong> the legacy script&#39;s line
+in the source. Reversing it breaks invariant 2.6.</p>
+<h3>The preview throws a parse error inside the page</h3>
+<p>A backtick or <code>${</code> slipped into <code>CLIENT_SCRIPT</code> in <code>lib/authflow/runtime.ts</code>.
+That string is embedded verbatim inside a <code>String.raw</code> template; it must stay
+ES5 with single quotes. <code>__CONFIG__</code> is the only substitution point.</p>
+<h3><code>hasAuth</code> is false on a site that clearly has a login</h3>
+<p>Detection is heuristic: it looks for <code>&lt;form&gt;</code> elements containing
+<code>input[type=&quot;password&quot;]</code>. A login built as a Web Component, or handled entirely
+through an OAuth popup, will not be found. Check <code>notes</code> in the API response — it
+explains which signals were missing.</p>
+<h3>&quot;Sign in first&quot; opens nothing</h3>
+<p><code>startManualLogin</code> launches headed only when a desktop session exists: <code>win32</code>
+and <code>darwin</code> always count; Linux needs <code>DISPLAY</code> or <code>WAYLAND_DISPLAY</code>. If none is
+present it falls back to headless, the status payload reports <code>headless: true</code>,
+and the dialog warns that you cannot sign in on this host.</p>
+<p>Fix: run WebStudio on a desktop session. On a headless server, capture the
+session on a machine with a display — <code>POST /api/auth/profiles</code> accepts a
+<code>storageState</code> JSON — then pass that profile&#39;s id as <code>authProfileId</code>. Setting
+<code>WEBSTUDIO_LOGIN_HEADLESS=1</code> forces headless deliberately.</p>
+<h3>&quot;Sign in first&quot; captures a session but the crawl is not authenticated</h3>
+<p>The profile must reach the job. Confirm the capture request includes
+<code>authProfileId</code>; <code>JobManager.createJob</code> only loads the storage state when it is
+present, and the engine only forces the browser path when
+<code>options.storageState</code> is set.</p>
+<h3>A wrong password is accepted</h3>
+<p><code>autoEnrol</code> is on by default: an unknown email is enrolled on first login so the
+journey completes on sites where no sign-up form was captured. That is intended.
+Known emails with the wrong password are still rejected.</p>
+<hr>
+<h2>Export and ZIP</h2>
+<h3><code>GET /api/download/[id]</code> returns 500 &quot;Failed to generate snapshot archive&quot;</h3>
+<p>Both zip strategies failed. The route tries system <code>zip</code> first and falls back to
+the <code>archiver</code> stream. Install <code>zip</code> (it is also much faster), and check the
+server log — the two failures are reported separately.</p>
+<h3>The exported bundle will not start</h3>
+<p><code>node server.js</code> and <code>python3 serve.py</code> use only the standard library. If they
+fail, the mirror directory is missing or empty — verify the ZIP actually contains
+<code>index.html</code> at its root.</p>
+<hr>
+<h2>Deployment</h2>
+<h3>Everything works locally, nothing works on Vercel</h3>
+<p>On <code>VERCEL</code> / <code>NOW_BUILDER</code> the app switches to the pure-Node mirror
+(<code>lib/nativeMirror.ts</code>) and stores mirrors under <code>$TMPDIR</code>. Consequences:</p>
+<ul>
+<li>mirrors are ephemeral — they vanish on redeploy;</li>
+<li>the <code>wget</code> strategy is unavailable unless <code>bin/wget</code> is present;</li>
+<li>Playwright needs <code>PLAYWRIGHT_BROWSERS_PATH=0</code> to be usable at all.</li>
+</ul>
+<p>For anything persistent, run it on a normal Node host with a mounted volume.</p>
+<hr>
+<h2>Reporting a problem</h2>
+<p>Include, in this order:</p>
+<ol>
+<li>the exact command and its full output;</li>
+<li><code>node -v</code> and <code>npm -v</code>, plus your OS;</li>
+<li>whether it is install, crawl, preview, auth or export;</li>
+<li>for crawl or preview issues, the relevant tail of <code>crawl_logs.txt</code>
+(<code>GET /api/mirror/&lt;id&gt;/logs</code>) and the job id.</li>
+</ol>
+<p>Most issues resolve in one round once those four are on the table.</p>
+</article>
+    <footer class="foot">
+      <a href="https://github.com/chaudharyvivek1/web-studio/blob/main/docs/10-troubleshooting.md">Edit docs/10-troubleshooting.md on GitHub</a>
+      <span>·</span>
+      <a href="https://github.com/chaudharyvivek1/web-studio/tree/main/docs">All docs in the repository</a>
+    </footer>
+  </main>
+</div>
+<script src="site/site.js" defer></script>
+</body>
+</html>

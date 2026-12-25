@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>API reference · WebStudio</title>
+<meta name="description" content="A self-hostable studio for capturing complete websites — including JavaScript-rendered single-page apps and password-protected dashboards — then browsing the capture, auditing what was fetched, and exporting it as a standalone bundle." />
+<link rel="stylesheet" href="site/site.css" />
+<script>try{var t=localStorage.getItem('docs-theme');document.documentElement.dataset.theme=(t==='light'||(!t&&matchMedia('(prefers-color-scheme: light)').matches))?'light':'dark';}catch(e){}</script>
+</head>
+<body data-page="api">
+<header class="top">
+  <a class="brand" href="index.html"><span class="dot"></span>WebStudio</a>
+  <span class="tagline">Mirror a website, inspect it live, and hand someone a folder that runs offline with no dependencies.</span>
+  <input id="q" type="search" placeholder="Filter pages…" aria-label="Filter pages" />
+  <a class="gh" href="https://github.com/chaudharyvivek1/web-studio" target="_blank" rel="noreferrer">GitHub ↗</a>
+  <button id="theme" type="button" aria-label="Toggle light and dark theme">◐</button>
+</header>
+<div class="layout">
+  <nav class="side" id="side"><div class="group" data-group="Home">
+  <p class="group-title">Home</p>
+  <ul><li><a href="docs-index.html" data-slug="docs-index">All pages</a></li><li><a href="index.html" data-slug="index">WebStudio</a></li></ul>
+</div>
+<div class="group" data-group="docs">
+  <p class="group-title">Docs</p>
+  <ul><li><a href="01-architecture.html" data-slug="01-architecture">Architecture</a></li><li><a href="02-crawl-lifecycle.html" data-slug="02-crawl-lifecycle">The crawl lifecycle</a></li><li><a href="03-data-model.html" data-slug="03-data-model">Data model</a></li><li><a href="04-security.html" data-slug="04-security">Security model</a></li><li><a href="05-recreation-guide.html" data-slug="05-recreation-guide">Recreation guide</a></li><li><a href="06-project-structure.html" data-slug="06-project-structure">Project structure</a></li><li><a href="07-auth-emulation.html" data-slug="07-auth-emulation">Auth emulation — cloning the login and sign-up journey</a></li><li><a href="08-endpoint-discovery.html" data-slug="08-endpoint-discovery">Endpoint discovery</a></li><li><a href="09-agent-build-guide.html" data-slug="09-agent-build-guide">Build guide for an AI agent</a></li><li><a href="10-troubleshooting.html" data-slug="10-troubleshooting">Troubleshooting</a></li><li><a href="11-live-proxy.html" data-slug="11-live-proxy">Live proxy — rendering the real site</a></li><li><a href="12-deployment.html" data-slug="12-deployment">Deployment</a></li><li><a href="readme.html" data-slug="readme">WebStudio documentation</a></li></ul>
+</div>
+<div class="group" data-group="api">
+  <p class="group-title">api</p>
+  <ul><li><a href="api-01-post-api-mirror.html" data-slug="api-01-post-api-mirror">POST /api/mirror</a></li><li><a href="api-02-get-api-mirror-id-progress.html" data-slug="api-02-get-api-mirror-id-progress">GET /api/mirror/[id]/progress</a></li><li><a href="api-03-get-api-mirror-id-overview.html" data-slug="api-03-get-api-mirror-id-overview">GET /api/mirror/[id]/overview</a></li><li><a href="api-04-get-api-mirror-id-assets.html" data-slug="api-04-get-api-mirror-id-assets">GET /api/mirror/[id]/assets</a></li><li><a href="api-05-get-api-mirror-id-files.html" data-slug="api-05-get-api-mirror-id-files">GET /api/mirror/[id]/files</a></li><li><a href="api-06-get-api-mirror-id-logs.html" data-slug="api-06-get-api-mirror-id-logs">GET /api/mirror/[id]/logs</a></li><li><a href="api-07-get-api-mirror-id-manifest.html" data-slug="api-07-get-api-mirror-id-manifest">GET /api/mirror/[id]/manifest</a></li><li><a href="api-08-get-api-mirror-id-network.html" data-slug="api-08-get-api-mirror-id-network">GET /api/mirror/[id]/network</a></li><li><a href="api-09-get-api-mirror-id-health.html" data-slug="api-09-get-api-mirror-id-health">GET /api/mirror/[id]/health</a></li><li><a href="api-10-get-api-mirror-id-preview-path.html" data-slug="api-10-get-api-mirror-id-preview-path">GET /api/mirror/[id]/preview/[[...path]]</a></li><li><a href="api-11-post-api-mirror-id-pause.html" data-slug="api-11-post-api-mirror-id-pause">POST /api/mirror/[id]/pause</a></li><li><a href="api-12-post-api-mirror-id-resume.html" data-slug="api-12-post-api-mirror-id-resume">POST /api/mirror/[id]/resume</a></li><li><a href="api-13-post-api-mirror-id-cancel.html" data-slug="api-13-post-api-mirror-id-cancel">POST /api/mirror/[id]/cancel</a></li><li><a href="api-14-post-api-mirror-id-retry.html" data-slug="api-14-post-api-mirror-id-retry">POST /api/mirror/[id]/retry</a></li><li><a href="api-15-post-api-mirror-id-auth-login.html" data-slug="api-15-post-api-mirror-id-auth-login">POST /api/mirror/[id]/auth-login</a></li><li><a href="api-16-get-api-download-id.html" data-slug="api-16-get-api-download-id">GET /api/download/[id]</a></li><li><a href="api-17-post-api-mirror-auth.html" data-slug="api-17-post-api-mirror-auth">POST /api/mirror/auth</a></li><li><a href="api-18-post-api-auth-login.html" data-slug="api-18-post-api-auth-login">POST /api/auth/login</a></li><li><a href="api-19-api-auth-session.html" data-slug="api-19-api-auth-session">GET /api/auth/session · POST /api/auth/session</a></li><li><a href="api-20-api-auth-nextauth.html" data-slug="api-20-api-auth-nextauth">GET|POST /api/auth/[...nextauth]</a></li><li><a href="api-21-api-auth-profiles.html" data-slug="api-21-api-auth-profiles">GET /api/auth/profiles · POST /api/auth/profiles</a></li><li><a href="api-22-delete-api-auth-profiles-id.html" data-slug="api-22-delete-api-auth-profiles-id">DELETE /api/auth/profiles/[id]</a></li><li><a href="api-23-get-api-github-stars.html" data-slug="api-23-get-api-github-stars">GET /api/github-stars</a></li><li><a href="api-24-middleware-asset-rewrite.html" data-slug="api-24-middleware-asset-rewrite">middleware.ts — asset rewrite middleware</a></li><li><a href="api-25-get-api-mirror-id-auth-flow.html" data-slug="api-25-get-api-mirror-id-auth-flow">GET /api/mirror/[id]/auth-flow</a></li><li><a href="api-26-get-api-mirror-id-endpoints.html" data-slug="api-26-get-api-mirror-id-endpoints">GET /api/mirror/[id]/endpoints</a></li><li><a href="api-27-get-api-mirror-id-live-path.html" data-slug="api-27-get-api-mirror-id-live-path">GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS /api/mirror/[id]/live/[[...path]]</a></li><li><a href="api-28-post-api-auth-access.html" data-slug="api-28-post-api-auth-access">GET|POST|DELETE /api/auth/access</a></li><li><a href="api.html" data-slug="api">API reference</a></li></ul>
+</div></nav>
+  <main class="content">
+    <p class="crumbs"><a href="index.html">WebStudio</a> / api</p>
+<article class="md"><h1>API reference</h1>
+<p>WebStudio exposes <strong>27 HTTP endpoints</strong> plus one edge middleware. Every route is
+a Next.js App Router handler under <code>app/api/</code>, so a route&#39;s file path <em>is</em> its
+URL.</p>
+<p>Each endpoint has its own page. Every page follows the same shape: purpose,
+request contract, validation order, response shape, error table, side effects,
+and notes for anyone reimplementing it.</p>
+<h2>Job-scoped endpoints (<code>/api/mirror/[id]/…</code>)</h2>
+<p><code>[id]</code> is the short id returned by <code>POST /api/mirror</code>, e.g. <code>lq3f8k2ab</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Method</th>
+<th>Path</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>01</td>
+<td><code>POST</code></td>
+<td><code>/api/mirror</code></td>
+<td>Create a job and dispatch a crawl</td>
+</tr>
+<tr>
+<td>02</td>
+<td><code>GET</code></td>
+<td><code>/api/mirror/[id]/progress</code></td>
+<td>Live SSE telemetry</td>
+</tr>
+<tr>
+<td>03</td>
+<td><code>GET</code></td>
+<td><code>/api/mirror/[id]/overview</code></td>
+<td>Dashboard summary, tech stack, palette</td>
+</tr>
+<tr>
+<td>04</td>
+<td><code>GET</code></td>
+<td><code>/api/mirror/[id]/assets</code></td>
+<td>Asset library + brand colours</td>
+</tr>
+<tr>
+<td>05</td>
+<td><code>GET</code></td>
+<td><code>/api/mirror/[id]/files</code></td>
+<td>Directory tree</td>
+</tr>
+<tr>
+<td>06</td>
+<td><code>GET</code></td>
+<td><code>/api/mirror/[id]/logs</code></td>
+<td>Log tail, or full log download</td>
+</tr>
+<tr>
+<td>07</td>
+<td><code>GET</code></td>
+<td><code>/api/mirror/[id]/manifest</code></td>
+<td>Crawl manifest</td>
+</tr>
+<tr>
+<td>08</td>
+<td><code>GET</code></td>
+<td><code>/api/mirror/[id]/network</code></td>
+<td>Network waterfall analysis</td>
+</tr>
+<tr>
+<td>09</td>
+<td><code>GET</code></td>
+<td><code>/api/mirror/[id]/health</code></td>
+<td>Fidelity score</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>GET</code></td>
+<td><code>/api/mirror/[id]/preview/[[...path]]</code></td>
+<td>Serve any captured file</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>POST</code></td>
+<td><code>/api/mirror/[id]/pause</code></td>
+<td>Freeze a crawl</td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>POST</code></td>
+<td><code>/api/mirror/[id]/resume</code></td>
+<td>Unfreeze a crawl</td>
+</tr>
+<tr>
+<td>13</td>
+<td><code>POST</code></td>
+<td><code>/api/mirror/[id]/cancel</code></td>
+<td>Stop, optionally purge</td>
+</tr>
+<tr>
+<td>14</td>
+<td><code>POST</code></td>
+<td><code>/api/mirror/[id]/retry</code></td>
+<td>Re-run as a new job</td>
+</tr>
+<tr>
+<td>15</td>
+<td><code>POST</code></td>
+<td><code>/api/mirror/[id]/auth-login</code></td>
+<td>Browser login + authenticated harvest</td>
+</tr>
+<tr>
+<td>25</td>
+<td><code>GET</code></td>
+<td><code>/api/mirror/[id]/auth-flow</code></td>
+<td>Detected login/sign-up surface + session contract</td>
+</tr>
+<tr>
+<td>26</td>
+<td><code>GET</code></td>
+<td><code>/api/mirror/[id]/endpoints</code></td>
+<td>Every endpoint the site uses, including unreached ones</td>
+</tr>
+<tr>
+<td>27</td>
+<td><em>any</em></td>
+<td><code>/api/mirror/[id]/live/[[...path]]</code></td>
+<td>Live reverse proxy of the real site — forms and login work</td>
+</tr>
+</tbody></table></div>
+<h2>Capture entry points</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Method</th>
+<th>Path</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>17</td>
+<td><code>POST</code></td>
+<td><code>/api/mirror/auth</code></td>
+<td>Config-light authenticated crawl</td>
+</tr>
+</tbody></table></div>
+<h2>Output</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Method</th>
+<th>Path</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>16</td>
+<td><code>GET</code></td>
+<td><code>/api/download/[id]</code></td>
+<td>ZIP with a runnable offline bundle</td>
+</tr>
+</tbody></table></div>
+<h2>Auth &amp; session support</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Method</th>
+<th>Path</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>18</td>
+<td><code>POST</code></td>
+<td><code>/api/auth/login</code></td>
+<td>Interactive manual login (4 actions)</td>
+</tr>
+<tr>
+<td>28</td>
+<td><code>GET</code>/<code>POST</code>/<code>DELETE</code></td>
+<td><code>/api/auth/access</code></td>
+<td>Access-token login, state check, sign-out</td>
+</tr>
+<tr>
+<td>19</td>
+<td><code>GET</code>/<code>POST</code></td>
+<td><code>/api/auth/session</code></td>
+<td>Mock NextAuth session</td>
+</tr>
+<tr>
+<td>20</td>
+<td><code>GET</code>/<code>POST</code></td>
+<td><code>/api/auth/[...nextauth]</code></td>
+<td>Mock NextAuth catch-all</td>
+</tr>
+<tr>
+<td>21</td>
+<td><code>GET</code>/<code>POST</code></td>
+<td><code>/api/auth/profiles</code></td>
+<td>List / create stored auth profiles</td>
+</tr>
+<tr>
+<td>22</td>
+<td><code>DELETE</code></td>
+<td><code>/api/auth/profiles/[id]</code></td>
+<td>Delete a profile</td>
+</tr>
+</tbody></table></div>
+<h2>Misc</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Method</th>
+<th>Path</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>23</td>
+<td><code>GET</code></td>
+<td><code>/api/github-stars</code></td>
+<td>Repo star count for the navbar</td>
+</tr>
+<tr>
+<td>24</td>
+<td>—</td>
+<td><code>middleware.ts</code></td>
+<td>Rewrites SPA asset requests into the preview route</td>
+</tr>
+</tbody></table></div>
+<h2>Conventions across every endpoint</h2>
+<ul>
+<li><strong>Errors are always JSON</strong> <code>{ &quot;error&quot;: &quot;&lt;message&gt;&quot; }</code> — except the three
+binary/streaming routes (<code>/api/download/[id]</code>, <code>/api/mirror/[id]/preview</code>,
+and <code>/api/mirror/[id]/progress</code>), which return plain text or SSE frames.</li>
+<li><strong>No endpoint authenticates.</strong> WebStudio has no user accounts; see
+<code>docs/04-security.md</code>.</li>
+<li><strong>Cache headers:</strong> live routes send <code>no-store</code>; completed mirrors send
+<code>public, max-age=3600, must-revalidate</code>.</li>
+<li><strong>Ids</strong> are <code>Date.now().toString(36)</code> plus 5 random base36 characters, so
+they sort roughly by creation time and stay URL-safe.</li>
+<li><strong>All filesystem access</strong> goes through <code>lib/resolveDir.ts</code>. No route builds a
+path by hand.</li>
+</ul>
+</article>
+    <footer class="foot">
+      <a href="https://github.com/chaudharyvivek1/web-studio/blob/main/docs/api/README.md">Edit docs/api/README.md on GitHub</a>
+      <span>·</span>
+      <a href="https://github.com/chaudharyvivek1/web-studio/tree/main/docs">All docs in the repository</a>
+    </footer>
+  </main>
+</div>
+<script src="site/site.js" defer></script>
+</body>
+</html>

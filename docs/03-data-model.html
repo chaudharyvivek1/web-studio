@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Data model · WebStudio</title>
+<meta name="description" content="A self-hostable studio for capturing complete websites — including JavaScript-rendered single-page apps and password-protected dashboards — then browsing the capture, auditing what was fetched, and exporting it as a standalone bundle." />
+<link rel="stylesheet" href="site/site.css" />
+<script>try{var t=localStorage.getItem('docs-theme');document.documentElement.dataset.theme=(t==='light'||(!t&&matchMedia('(prefers-color-scheme: light)').matches))?'light':'dark';}catch(e){}</script>
+</head>
+<body data-page="03-data-model">
+<header class="top">
+  <a class="brand" href="index.html"><span class="dot"></span>WebStudio</a>
+  <span class="tagline">Mirror a website, inspect it live, and hand someone a folder that runs offline with no dependencies.</span>
+  <input id="q" type="search" placeholder="Filter pages…" aria-label="Filter pages" />
+  <a class="gh" href="https://github.com/chaudharyvivek1/web-studio" target="_blank" rel="noreferrer">GitHub ↗</a>
+  <button id="theme" type="button" aria-label="Toggle light and dark theme">◐</button>
+</header>
+<div class="layout">
+  <nav class="side" id="side"><div class="group" data-group="Home">
+  <p class="group-title">Home</p>
+  <ul><li><a href="docs-index.html" data-slug="docs-index">All pages</a></li><li><a href="index.html" data-slug="index">WebStudio</a></li></ul>
+</div>
+<div class="group" data-group="docs">
+  <p class="group-title">Docs</p>
+  <ul><li><a href="01-architecture.html" data-slug="01-architecture">Architecture</a></li><li><a href="02-crawl-lifecycle.html" data-slug="02-crawl-lifecycle">The crawl lifecycle</a></li><li><a href="03-data-model.html" data-slug="03-data-model">Data model</a></li><li><a href="04-security.html" data-slug="04-security">Security model</a></li><li><a href="05-recreation-guide.html" data-slug="05-recreation-guide">Recreation guide</a></li><li><a href="06-project-structure.html" data-slug="06-project-structure">Project structure</a></li><li><a href="07-auth-emulation.html" data-slug="07-auth-emulation">Auth emulation — cloning the login and sign-up journey</a></li><li><a href="08-endpoint-discovery.html" data-slug="08-endpoint-discovery">Endpoint discovery</a></li><li><a href="09-agent-build-guide.html" data-slug="09-agent-build-guide">Build guide for an AI agent</a></li><li><a href="10-troubleshooting.html" data-slug="10-troubleshooting">Troubleshooting</a></li><li><a href="11-live-proxy.html" data-slug="11-live-proxy">Live proxy — rendering the real site</a></li><li><a href="12-deployment.html" data-slug="12-deployment">Deployment</a></li><li><a href="readme.html" data-slug="readme">WebStudio documentation</a></li></ul>
+</div>
+<div class="group" data-group="api">
+  <p class="group-title">api</p>
+  <ul><li><a href="api-01-post-api-mirror.html" data-slug="api-01-post-api-mirror">POST /api/mirror</a></li><li><a href="api-02-get-api-mirror-id-progress.html" data-slug="api-02-get-api-mirror-id-progress">GET /api/mirror/[id]/progress</a></li><li><a href="api-03-get-api-mirror-id-overview.html" data-slug="api-03-get-api-mirror-id-overview">GET /api/mirror/[id]/overview</a></li><li><a href="api-04-get-api-mirror-id-assets.html" data-slug="api-04-get-api-mirror-id-assets">GET /api/mirror/[id]/assets</a></li><li><a href="api-05-get-api-mirror-id-files.html" data-slug="api-05-get-api-mirror-id-files">GET /api/mirror/[id]/files</a></li><li><a href="api-06-get-api-mirror-id-logs.html" data-slug="api-06-get-api-mirror-id-logs">GET /api/mirror/[id]/logs</a></li><li><a href="api-07-get-api-mirror-id-manifest.html" data-slug="api-07-get-api-mirror-id-manifest">GET /api/mirror/[id]/manifest</a></li><li><a href="api-08-get-api-mirror-id-network.html" data-slug="api-08-get-api-mirror-id-network">GET /api/mirror/[id]/network</a></li><li><a href="api-09-get-api-mirror-id-health.html" data-slug="api-09-get-api-mirror-id-health">GET /api/mirror/[id]/health</a></li><li><a href="api-10-get-api-mirror-id-preview-path.html" data-slug="api-10-get-api-mirror-id-preview-path">GET /api/mirror/[id]/preview/[[...path]]</a></li><li><a href="api-11-post-api-mirror-id-pause.html" data-slug="api-11-post-api-mirror-id-pause">POST /api/mirror/[id]/pause</a></li><li><a href="api-12-post-api-mirror-id-resume.html" data-slug="api-12-post-api-mirror-id-resume">POST /api/mirror/[id]/resume</a></li><li><a href="api-13-post-api-mirror-id-cancel.html" data-slug="api-13-post-api-mirror-id-cancel">POST /api/mirror/[id]/cancel</a></li><li><a href="api-14-post-api-mirror-id-retry.html" data-slug="api-14-post-api-mirror-id-retry">POST /api/mirror/[id]/retry</a></li><li><a href="api-15-post-api-mirror-id-auth-login.html" data-slug="api-15-post-api-mirror-id-auth-login">POST /api/mirror/[id]/auth-login</a></li><li><a href="api-16-get-api-download-id.html" data-slug="api-16-get-api-download-id">GET /api/download/[id]</a></li><li><a href="api-17-post-api-mirror-auth.html" data-slug="api-17-post-api-mirror-auth">POST /api/mirror/auth</a></li><li><a href="api-18-post-api-auth-login.html" data-slug="api-18-post-api-auth-login">POST /api/auth/login</a></li><li><a href="api-19-api-auth-session.html" data-slug="api-19-api-auth-session">GET /api/auth/session · POST /api/auth/session</a></li><li><a href="api-20-api-auth-nextauth.html" data-slug="api-20-api-auth-nextauth">GET|POST /api/auth/[...nextauth]</a></li><li><a href="api-21-api-auth-profiles.html" data-slug="api-21-api-auth-profiles">GET /api/auth/profiles · POST /api/auth/profiles</a></li><li><a href="api-22-delete-api-auth-profiles-id.html" data-slug="api-22-delete-api-auth-profiles-id">DELETE /api/auth/profiles/[id]</a></li><li><a href="api-23-get-api-github-stars.html" data-slug="api-23-get-api-github-stars">GET /api/github-stars</a></li><li><a href="api-24-middleware-asset-rewrite.html" data-slug="api-24-middleware-asset-rewrite">middleware.ts — asset rewrite middleware</a></li><li><a href="api-25-get-api-mirror-id-auth-flow.html" data-slug="api-25-get-api-mirror-id-auth-flow">GET /api/mirror/[id]/auth-flow</a></li><li><a href="api-26-get-api-mirror-id-endpoints.html" data-slug="api-26-get-api-mirror-id-endpoints">GET /api/mirror/[id]/endpoints</a></li><li><a href="api-27-get-api-mirror-id-live-path.html" data-slug="api-27-get-api-mirror-id-live-path">GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS /api/mirror/[id]/live/[[...path]]</a></li><li><a href="api-28-post-api-auth-access.html" data-slug="api-28-post-api-auth-access">GET|POST|DELETE /api/auth/access</a></li><li><a href="api.html" data-slug="api">API reference</a></li></ul>
+</div></nav>
+  <main class="content">
+    <p class="crumbs"><a href="index.html">WebStudio</a> / docs</p>
+<article class="md"><h1>Data model</h1>
+<h2>On-disk layout</h2>
+<pre><code>&lt;base&gt;/
+└── &lt;jobId&gt;/                       base = ./tmp/downloads (dev)
+    │                                    = $TMPDIR/downloads (production / serverless)
+    ├── job.json                   {id,url,hostname,status,addedAt,completedAt?,error?}
+    ├── crawl_logs.txt             append-only stdout+stderr of the crawl
+    ├── report.json                engine report (seedUrl, stats)
+    ├── manifest.json              per-resource records + health block
+    ├── auth_state.json            Playwright storageState (only after auth-login)
+    ├── &lt;hostname&gt;-mirror.zip      cached export, rebuilt on delete
+    ├── &lt;hostname&gt;/                the actual mirror (resolveTargetDir picks this)
+    │   ├── index.html
+    │   ├── assets/…
+    │   └── …
+    ├── assets/                    fallback location, also probed by preview
+    └── pages/                     fallback location, also probed by preview
+</code></pre>
+<p><code>lib/resolveDir.ts</code> is the only module allowed to decide which of those
+directories is &quot;the&quot; mirror for a job. Its priority order is:</p>
+<ol>
+<li>Cached <code>job.resolvedDir</code>, if the job is <code>completed</code> and the directory still
+holds files.</li>
+<li>Exact hostname match.</li>
+<li>The <code>www.</code>-flipped variant.</li>
+<li>The first subdirectory containing <code>index.html</code>.</li>
+<li>Largest file count.</li>
+</ol>
+<p>Names in <code>INTERNAL_DIRS</code> (<code>assets</code>, <code>pages</code>, <code>logs</code>, <code>analysis</code>,
+<code>screenshots</code>, <code>data</code>, <code>node_modules</code>, <code>.git</code>, <code>css</code>, <code>js</code>, <code>fonts</code>,
+<code>images</code>) are never mistaken for a hostname directory.</p>
+<h2>In-memory job store — <code>lib/jobStore.ts</code></h2>
+<pre><code class="language-ts">interface Job {
+  id: string;
+  url: string;
+  hostname: string;
+  status: &#39;downloading&#39; | &#39;completed&#39; | &#39;failed&#39; | &#39;cancelled&#39; | &#39;paused&#39;;
+  error?: string;
+  addedAt: number;
+  completedAt?: number;
+  resolvedDir?: string;
+  cachedOverview?: any;      // 5 s TTL
+  cachedAssets?: any;        // 3 s TTL
+  cachedFileTree?: any;      // 4 s TTL
+  lastOverviewUpdate?: number;
+  lastAssetsUpdate?: number;
+  lastFilesUpdate?: number;
+}
+
+interface JobControl {
+  isPaused: boolean;
+  isCancelled: boolean;
+  purgeOnCancel?: boolean;
+  pausePromiseResolve?: (() =&gt; void) | null;
+}
+</code></pre>
+<p>Three maps — <code>activeJobs</code>, <code>activeProcesses</code>, <code>activeJobControls</code> — are attached
+to <code>globalThis</code> in development so a hot reload does not wipe running jobs. In
+production they are plain module-level maps, which is why the app assumes a
+single Node process (or sticky sessions).</p>
+<h2>SQLite schema — <code>lib/db/schema.ts</code></h2>
+<p>Five tables, all created with <code>CREATE TABLE IF NOT EXISTS</code> and WAL enabled.</p>
+<h3><code>jobs</code></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>column</th>
+<th>type</th>
+<th>notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>id</code></td>
+<td>TEXT PK</td>
+<td>job id</td>
+</tr>
+<tr>
+<td><code>url</code>, <code>hostname</code></td>
+<td>TEXT NOT NULL</td>
+<td>resolved target</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>TEXT</td>
+<td>default <code>queued</code></td>
+</tr>
+<tr>
+<td><code>mode</code></td>
+<td>TEXT</td>
+<td>default <code>auto</code></td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>INTEGER NOT NULL</td>
+<td>epoch ms</td>
+</tr>
+<tr>
+<td><code>started_at</code>, <code>completed_at</code></td>
+<td>INTEGER</td>
+<td>epoch ms</td>
+</tr>
+<tr>
+<td><code>pages_found</code>, <code>pages_downloaded</code></td>
+<td>INTEGER</td>
+<td>default 0</td>
+</tr>
+<tr>
+<td><code>assets_found</code>, <code>assets_downloaded</code></td>
+<td>INTEGER</td>
+<td>default 0</td>
+</tr>
+<tr>
+<td><code>bytes_downloaded</code>, <code>errors_count</code></td>
+<td>INTEGER</td>
+<td>default 0</td>
+</tr>
+<tr>
+<td><code>error_message</code></td>
+<td>TEXT</td>
+<td></td>
+</tr>
+<tr>
+<td><code>crawl_config</code></td>
+<td>TEXT</td>
+<td>JSON of scope + capture rules</td>
+</tr>
+<tr>
+<td><code>manifest</code></td>
+<td>TEXT</td>
+<td>JSON manifest (used by <code>/manifest</code> fallback)</td>
+</tr>
+<tr>
+<td><code>download_dir</code>, <code>resolved_dir</code></td>
+<td>TEXT</td>
+<td>absolute paths</td>
+</tr>
+</tbody></table></div>
+<h3><code>pages</code></h3>
+<p><code>id</code>, <code>job_id</code> (FK, <code>ON DELETE CASCADE</code>), <code>url</code>, <code>canonical</code>, <code>local_path</code>,
+<code>status_code</code>, <code>content_type</code>, <code>size</code>, <code>sha256</code>, <code>depth</code>, <code>discovered_from</code>,
+<code>crawled_at</code>, <code>needs_browser</code>, <code>error</code>.</p>
+<h3><code>assets</code></h3>
+<p><code>id</code>, <code>job_id</code> (FK, cascade), <code>url</code>, <code>canonical</code>, <code>local_path</code>, <code>type</code>,
+<code>status_code</code>, <code>content_type</code>, <code>size</code>, <code>sha256</code>, <code>discovered_from</code>,
+<code>downloaded_at</code>, <code>error</code>.</p>
+<h3><code>crawl_errors</code></h3>
+<p><code>id</code>, <code>job_id</code> (FK, cascade), <code>url</code>, <code>error_type</code>, <code>status_code</code>, <code>message</code>,
+<code>retries</code>, <code>created_at</code>.</p>
+<h3><code>auth_profiles</code></h3>
+<p><code>id</code>, <code>name</code>, <code>domain</code>, <code>auth_type</code> (<code>storage_state</code>), <code>storage_state</code> (JSON),
+<code>created_at</code>, <code>last_used_at</code>.</p>
+<h2>Manifest format — <code>lib/jobs/manifest.ts</code></h2>
+<pre><code class="language-json">{
+  &quot;jobId&quot;: &quot;lq3f8k2ab&quot;,
+  &quot;seedUrl&quot;: &quot;https://example.com/&quot;,
+  &quot;generatedAt&quot;: &quot;2026-11-01T10:14:22.000Z&quot;,
+  &quot;resources&quot;: [
+    {
+      &quot;url&quot;: &quot;https://example.com/assets/app.js&quot;,
+      &quot;localPath&quot;: &quot;example.com/assets/app.js&quot;,
+      &quot;status&quot;: 200,
+      &quot;contentType&quot;: &quot;application/javascript&quot;,
+      &quot;size&quot;: 20481,
+      &quot;sha256&quot;: &quot;9f2c…&quot;
+    }
+  ],
+  &quot;health&quot;: {
+    &quot;score&quot;: 97,
+    &quot;grade&quot;: &quot;A&quot;,
+    &quot;pagesCoverage&quot;: 100,
+    &quot;assetsCoverage&quot;: 100,
+    &quot;errorRate&quot;: 0.4,
+    &quot;notes&quot;: []
+  }
+}
+</code></pre>
+<p><code>resources[].sha256</code> is what makes the manifest an audit artefact: two mirrors
+taken at different times can be diffed by hash.</p>
+<h2>Asset classification</h2>
+<p>One table, used by <code>/assets</code>, <code>/overview</code> and the progress counters:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>type</th>
+<th>extensions</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>page</td>
+<td><code>.html .htm</code></td>
+</tr>
+<tr>
+<td>image</td>
+<td><code>.png .jpg .jpeg .gif .svg .webp .ico .avif .bmp .tiff</code></td>
+</tr>
+<tr>
+<td>css</td>
+<td><code>.css .scss .sass .less</code></td>
+</tr>
+<tr>
+<td>js</td>
+<td><code>.js .mjs .cjs</code></td>
+</tr>
+<tr>
+<td>font</td>
+<td><code>.woff .woff2 .ttf .otf .eot</code></td>
+</tr>
+<tr>
+<td>video</td>
+<td><code>.mp4 .webm .ogg .mov .avi .mkv</code></td>
+</tr>
+<tr>
+<td>audio</td>
+<td><code>.mp3 .wav .aac .flac .m4a</code></td>
+</tr>
+<tr>
+<td>document</td>
+<td><code>.pdf .ppt .pptx .doc .docx .xls .xlsx .csv .json .xml .zip .txt</code></td>
+</tr>
+</tbody></table></div>
+<p>System files are excluded from the asset library by name:
+<code>crawl_logs.txt</code>, <code>job.json</code>, <code>report.json</code>, <code>package.json</code>,
+<code>package-lock.json</code>, <code>server.js</code>, <code>serve.py</code>, <code>start.sh</code>, <code>start.bat</code>,
+<code>auth_state.json</code>, <code>manifest.json</code>, <code>readme.md</code>.</p>
+</article>
+    <footer class="foot">
+      <a href="https://github.com/chaudharyvivek1/web-studio/blob/main/docs/03-data-model.md">Edit docs/03-data-model.md on GitHub</a>
+      <span>·</span>
+      <a href="https://github.com/chaudharyvivek1/web-studio/tree/main/docs">All docs in the repository</a>
+    </footer>
+  </main>
+</div>
+<script src="site/site.js" defer></script>
+</body>
+</html>

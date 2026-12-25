@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>WebStudio — Mirror a website, inspect it live, and hand someone a folder that runs offline with no dependencies.</title>
+<meta name="description" content="A self-hostable studio for capturing complete websites — including JavaScript-rendered single-page apps and password-protected dashboards — then browsing the capture, auditing what was fetched, and exporting it as a standalone bundle." />
+<link rel="stylesheet" href="site/site.css" />
+<script>try{var t=localStorage.getItem('docs-theme');document.documentElement.dataset.theme=(t==='light'||(!t&&matchMedia('(prefers-color-scheme: light)').matches))?'light':'dark';}catch(e){}</script>
+</head>
+<body data-page="index">
+<header class="top">
+  <a class="brand" href="index.html"><span class="dot"></span>WebStudio</a>
+  <span class="tagline">Mirror a website, inspect it live, and hand someone a folder that runs offline with no dependencies.</span>
+  <input id="q" type="search" placeholder="Filter pages…" aria-label="Filter pages" />
+  <a class="gh" href="https://github.com/chaudharyvivek1/web-studio" target="_blank" rel="noreferrer">GitHub ↗</a>
+  <button id="theme" type="button" aria-label="Toggle light and dark theme">◐</button>
+</header>
+<div class="layout">
+  <nav class="side" id="side"><div class="group" data-group="Home">
+  <p class="group-title">Home</p>
+  <ul><li><a href="docs-index.html" data-slug="docs-index">All pages</a></li><li><a href="index.html" data-slug="index">WebStudio</a></li></ul>
+</div>
+<div class="group" data-group="docs">
+  <p class="group-title">Docs</p>
+  <ul><li><a href="01-architecture.html" data-slug="01-architecture">Architecture</a></li><li><a href="02-crawl-lifecycle.html" data-slug="02-crawl-lifecycle">The crawl lifecycle</a></li><li><a href="03-data-model.html" data-slug="03-data-model">Data model</a></li><li><a href="04-security.html" data-slug="04-security">Security model</a></li><li><a href="05-recreation-guide.html" data-slug="05-recreation-guide">Recreation guide</a></li><li><a href="06-project-structure.html" data-slug="06-project-structure">Project structure</a></li><li><a href="07-auth-emulation.html" data-slug="07-auth-emulation">Auth emulation — cloning the login and sign-up journey</a></li><li><a href="08-endpoint-discovery.html" data-slug="08-endpoint-discovery">Endpoint discovery</a></li><li><a href="09-agent-build-guide.html" data-slug="09-agent-build-guide">Build guide for an AI agent</a></li><li><a href="10-troubleshooting.html" data-slug="10-troubleshooting">Troubleshooting</a></li><li><a href="11-live-proxy.html" data-slug="11-live-proxy">Live proxy — rendering the real site</a></li><li><a href="12-deployment.html" data-slug="12-deployment">Deployment</a></li><li><a href="readme.html" data-slug="readme">WebStudio documentation</a></li></ul>
+</div>
+<div class="group" data-group="api">
+  <p class="group-title">api</p>
+  <ul><li><a href="api-01-post-api-mirror.html" data-slug="api-01-post-api-mirror">POST /api/mirror</a></li><li><a href="api-02-get-api-mirror-id-progress.html" data-slug="api-02-get-api-mirror-id-progress">GET /api/mirror/[id]/progress</a></li><li><a href="api-03-get-api-mirror-id-overview.html" data-slug="api-03-get-api-mirror-id-overview">GET /api/mirror/[id]/overview</a></li><li><a href="api-04-get-api-mirror-id-assets.html" data-slug="api-04-get-api-mirror-id-assets">GET /api/mirror/[id]/assets</a></li><li><a href="api-05-get-api-mirror-id-files.html" data-slug="api-05-get-api-mirror-id-files">GET /api/mirror/[id]/files</a></li><li><a href="api-06-get-api-mirror-id-logs.html" data-slug="api-06-get-api-mirror-id-logs">GET /api/mirror/[id]/logs</a></li><li><a href="api-07-get-api-mirror-id-manifest.html" data-slug="api-07-get-api-mirror-id-manifest">GET /api/mirror/[id]/manifest</a></li><li><a href="api-08-get-api-mirror-id-network.html" data-slug="api-08-get-api-mirror-id-network">GET /api/mirror/[id]/network</a></li><li><a href="api-09-get-api-mirror-id-health.html" data-slug="api-09-get-api-mirror-id-health">GET /api/mirror/[id]/health</a></li><li><a href="api-10-get-api-mirror-id-preview-path.html" data-slug="api-10-get-api-mirror-id-preview-path">GET /api/mirror/[id]/preview/[[...path]]</a></li><li><a href="api-11-post-api-mirror-id-pause.html" data-slug="api-11-post-api-mirror-id-pause">POST /api/mirror/[id]/pause</a></li><li><a href="api-12-post-api-mirror-id-resume.html" data-slug="api-12-post-api-mirror-id-resume">POST /api/mirror/[id]/resume</a></li><li><a href="api-13-post-api-mirror-id-cancel.html" data-slug="api-13-post-api-mirror-id-cancel">POST /api/mirror/[id]/cancel</a></li><li><a href="api-14-post-api-mirror-id-retry.html" data-slug="api-14-post-api-mirror-id-retry">POST /api/mirror/[id]/retry</a></li><li><a href="api-15-post-api-mirror-id-auth-login.html" data-slug="api-15-post-api-mirror-id-auth-login">POST /api/mirror/[id]/auth-login</a></li><li><a href="api-16-get-api-download-id.html" data-slug="api-16-get-api-download-id">GET /api/download/[id]</a></li><li><a href="api-17-post-api-mirror-auth.html" data-slug="api-17-post-api-mirror-auth">POST /api/mirror/auth</a></li><li><a href="api-18-post-api-auth-login.html" data-slug="api-18-post-api-auth-login">POST /api/auth/login</a></li><li><a href="api-19-api-auth-session.html" data-slug="api-19-api-auth-session">GET /api/auth/session · POST /api/auth/session</a></li><li><a href="api-20-api-auth-nextauth.html" data-slug="api-20-api-auth-nextauth">GET|POST /api/auth/[...nextauth]</a></li><li><a href="api-21-api-auth-profiles.html" data-slug="api-21-api-auth-profiles">GET /api/auth/profiles · POST /api/auth/profiles</a></li><li><a href="api-22-delete-api-auth-profiles-id.html" data-slug="api-22-delete-api-auth-profiles-id">DELETE /api/auth/profiles/[id]</a></li><li><a href="api-23-get-api-github-stars.html" data-slug="api-23-get-api-github-stars">GET /api/github-stars</a></li><li><a href="api-24-middleware-asset-rewrite.html" data-slug="api-24-middleware-asset-rewrite">middleware.ts — asset rewrite middleware</a></li><li><a href="api-25-get-api-mirror-id-auth-flow.html" data-slug="api-25-get-api-mirror-id-auth-flow">GET /api/mirror/[id]/auth-flow</a></li><li><a href="api-26-get-api-mirror-id-endpoints.html" data-slug="api-26-get-api-mirror-id-endpoints">GET /api/mirror/[id]/endpoints</a></li><li><a href="api-27-get-api-mirror-id-live-path.html" data-slug="api-27-get-api-mirror-id-live-path">GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS /api/mirror/[id]/live/[[...path]]</a></li><li><a href="api-28-post-api-auth-access.html" data-slug="api-28-post-api-auth-access">GET|POST|DELETE /api/auth/access</a></li><li><a href="api.html" data-slug="api">API reference</a></li></ul>
+</div></nav>
+  <main class="content">
+    <section class="hero">
+  <p class="eyebrow">TypeScript · 43 pages</p>
+  <h1>WebStudio</h1>
+  <p class="lead">A self-hostable studio for capturing complete websites — including JavaScript-rendered single-page apps and password-protected dashboards — then browsing the capture, auditing what was fetched, and exporting it as a standalone bundle.</p>
+  <div class="cta">
+    <a class="btn primary" href="https://github.com/chaudharyvivek1/web-studio" target="_blank" rel="noreferrer">Repository on GitHub ↗</a>
+    <a class="btn" href="docs-index.html">Browse all 43 pages</a>
+  </div>
+</section><article class="md">
+<p><strong>Mirror a website, inspect it live, and hand someone a folder that runs
+offline with no dependencies.</strong></p>
+<p>WebStudio is a self-hostable studio for capturing complete websites — including
+JavaScript-rendered single-page apps and password-protected dashboards — then
+browsing the capture, auditing what was fetched, and exporting it as a
+standalone bundle you can open with <code>node server.js</code> or <code>python3 serve.py</code>.</p>
+<p>Built with Next.js 16, React 19, TypeScript, Tailwind CSS 4, SQLite and
+Playwright.</p>
+<hr>
+<h2>What it actually does</h2>
+<p>You paste a URL. WebStudio dispatches a crawl in the background and hands you a
+job id in milliseconds. A studio screen opens, streams live progress and the raw
+crawl log, and lets you click through:</p>
+<ul>
+<li><strong>Dash</strong> — page and asset counts, total size, detected tech stack, brand palette</li>
+<li><strong>Pages</strong> — every captured route, switchable in the live preview</li>
+<li><strong>Assets</strong> — searchable image/CSS/JS/font library with thumbnails</li>
+<li><strong>Files</strong> — the full directory tree</li>
+<li><strong>Health</strong> — a 0–100 fidelity score</li>
+<li><strong>Network</strong> — a waterfall rebuilt from the manifest</li>
+<li><strong>Logs</strong> — the crawl log, tailed live or downloaded whole</li>
+<li><strong>Auth Flow</strong> — the detected login/sign-up forms, their fields, and the session contract</li>
+<li><strong>Endpoints</strong> — every HTTP endpoint the site uses, including ones the crawler never reached</li>
+<li><strong>Preview</strong> — the mirrored site in a desktop, laptop, tablet or phone frame, with a
+<strong>Snapshot / Live</strong> switch: Snapshot serves the captured files, Live proxies the real
+site so forms and sign-ins actually work</li>
+</ul>
+<p>If the mirrored site has a login, the offline copy <strong>works</strong>: a visitor can
+create an account or sign in locally and be taken through into the authenticated
+area. See <a href="07-auth-emulation.html">docs/07-auth-emulation.md</a>.</p>
+<p>For sites behind 2FA, SSO or a captcha, use <strong>Sign in first</strong> next to the URL
+field: a browser window opens, you log in by hand, the session is captured, and
+the scan starts by itself — authenticated, so it reaches the private pages and
+endpoints.</p>
+<p>When you are done, one click produces a ZIP containing the mirror plus a
+zero-dependency Node server, a zero-dependency Python server, and launcher
+scripts for macOS, Linux and Windows.</p>
+<h2>Why it is not just <code>wget</code></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>problem</th>
+<th>what WebStudio does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>SPAs render a blank shell</td>
+<td>Boots Playwright Chromium and waits for the hydrated DOM</td>
+</tr>
+<tr>
+<td>Dynamic chunk paths 404 offline</td>
+<td>Rewrites root-relative asset requests into the preview route via edge middleware</td>
+</tr>
+<tr>
+<td>Login walls</td>
+<td>Automated browser login, credential detection, reusable <code>storageState</code> profiles</td>
+</tr>
+<tr>
+<td>Missing chunks break the preview</td>
+<td>On-demand fetch-and-cache proxy inside the preview route</td>
+</tr>
+<tr>
+<td>Links break offline</td>
+<td>Link rewriting in the processor pipeline plus six tiers of path resolution</td>
+</tr>
+<tr>
+<td>No idea what was captured</td>
+<td>SHA-256 manifest with per-resource records and a health score</td>
+</tr>
+</tbody></table></div>
+<h2>Quick start</h2>
+<pre><code class="language-bash">npm run setup     # install dependencies + Chromium, no C++ toolchain needed
+npm run dev
+</code></pre>
+<p>Open <a href="http://localhost:3000">http://localhost:3000</a>, paste a URL, and press capture.</p>
+<blockquote>
+<p><strong>Use <code>npm run setup</code>, not a bare <code>npm install</code>.</strong> <code>better-sqlite3@13</code> ships
+prebuilt binaries but also ships a <code>binding.gyp</code> with no install script, so
+npm automatically tries to compile it with <code>node-gyp</code> — which fails on any
+machine without Visual Studio&#39;s C++ workload, most visibly on Windows. The
+<code>setup</code> script passes <code>--ignore-scripts</code> to skip that pointless compile.
+Full explanation: <a href="10-troubleshooting.html">docs/10-troubleshooting.md</a>.</p>
+</blockquote>
+<p>Production:</p>
+<pre><code class="language-bash">npm run build
+npm start
+</code></pre>
+<p>The wget strategy uses the system <code>wget</code> on <code>PATH</code>. If the host has none — mainly
+small serverless containers — an optional bundled binary can be dropped at
+<code>bin/wget</code>. See <a href="https://github.com/chaudharyvivek1/web-studio/blob/main/bin/README.md"><code>bin/README.md</code></a> for how to add one.</p>
+<h2>Configuration</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>variable</th>
+<th>default</th>
+<th>purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>PORT</code></td>
+<td><code>3000</code></td>
+<td>Server port</td>
+</tr>
+<tr>
+<td><code>GITHUB_REPO</code></td>
+<td>—</td>
+<td><code>owner/name</code> for the navbar star badge; the badge hides when unset</td>
+</tr>
+<tr>
+<td><code>PLAYWRIGHT_BROWSERS_PATH</code></td>
+<td>—</td>
+<td>Set to <code>0</code> to vendor browsers into the project</td>
+</tr>
+<tr>
+<td><code>VERCEL</code> / <code>NOW_BUILDER</code></td>
+<td>—</td>
+<td>Switches to the pure-Node mirror strategy and <code>$TMPDIR</code> storage</td>
+</tr>
+</tbody></table></div>
+<p>Copy <code>.env.example</code> to <code>.env.local</code> to start.</p>
+<h2>Architecture in one paragraph</h2>
+<p>Four layers, top to bottom: presentation (<code>app/</code>, <code>components/</code>), transport
+(<code>app/api/</code>, <code>middleware.ts</code>), engine (<code>lib/crawler/</code>, <code>lib/authCrawler.ts</code>,
+<code>lib/nativeMirror.ts</code>), and state (<code>lib/jobStore.ts</code> for live progress,
+<code>lib/db/</code> for durability, the filesystem for content). <code>POST /api/mirror</code>
+chooses one of four execution strategies per job — auth crawler, capture engine
+v3, native mirror, or wget — and every route resolves paths through the single
+module <code>lib/resolveDir.ts</code>. The full specification is in <a href="https://github.com/chaudharyvivek1/web-studio/blob/main/docs"><code>docs/</code></a>.</p>
+<h2>Documentation</h2>
+<ul>
+<li><a href="readme.html">docs/README.md</a> — documentation index</li>
+<li><a href="01-architecture.html">docs/01-architecture.md</a> — layers and the four strategies</li>
+<li><a href="02-crawl-lifecycle.html">docs/02-crawl-lifecycle.md</a> — URL to ZIP, step by step</li>
+<li><a href="03-data-model.html">docs/03-data-model.md</a> — disk layout, job store, SQLite, manifest</li>
+<li><a href="04-security.html">docs/04-security.md</a> — SSRF guards and <strong>known gaps</strong></li>
+<li><a href="05-recreation-guide.html">docs/05-recreation-guide.md</a> — rebuild it from scratch</li>
+<li><a href="06-project-structure.html">docs/06-project-structure.md</a> — every directory</li>
+<li><a href="07-auth-emulation.html">docs/07-auth-emulation.md</a> — cloning the login/sign-up journey</li>
+<li><a href="08-endpoint-discovery.html">docs/08-endpoint-discovery.md</a> — finding every endpoint a site uses</li>
+<li><a href="09-agent-build-guide.html">docs/09-agent-build-guide.md</a> — <strong>build guide for an AI agent</strong></li>
+<li><a href="10-troubleshooting.html">docs/10-troubleshooting.md</a> — install failures, native modules, preview and crawl problems</li>
+<li><a href="11-live-proxy.html">docs/11-live-proxy.md</a> — rendering the real site through the live proxy</li>
+<li><a href="12-deployment.html">docs/12-deployment.md</a> — sizing, persistent storage, smoke test</li>
+<li><a href="https://github.com/chaudharyvivek1/web-studio/blob/main/docs/api">docs/api/</a> — one document per endpoint, 25 routes plus middleware</li>
+</ul>
+<h2>Before you deploy this publicly</h2>
+<p>Set <code>WEBSTUDIO_ACCESS_TOKEN</code>. Every route is then gated behind <code>/login</code> with a
+signed, HttpOnly session cookie; production with no token refuses to serve rather
+than running open. Also set <code>WEBSTUDIO_SECRET</code> so stored authentication profiles
+are encrypted at rest, and point <code>WEBSTUDIO_DATA_DIR</code> / <code>WEBSTUDIO_DOWNLOAD_DIR</code> at
+a mounted volume so captures survive a redeploy.</p>
+<p>Two things remain open by design and are worth knowing: preview HTML runs with
+scripts in this origin (serve previews from a separate origin if you mirror
+untrusted sites), and there is one shared token rather than per-user accounts.
+<a href="04-security.html">docs/04-security.md</a> lists what is fixed, what is not, and
+<a href="12-deployment.html">docs/12-deployment.md</a> covers sizing and storage.</p>
+<h2>Repository</h2>
+<p><a href="https://github.com/chaudharyvivek1/web-studio">https://github.com/chaudharyvivek1/web-studio</a></p>
+<h2>Licence and provenance</h2>
+<p>MIT. See <a href="https://github.com/chaudharyvivek1/web-studio/blob/main/LICENSE">LICENSE</a>.</p>
+<p>This project is a rebranded, reorganised derivative of
+<a href="https://github.com/krishsoni15/WebHarvest">WebHarvest</a> by krishsoni15, used
+under the MIT licence. The crawling engine, preview route, security modules and
+UI were written there; this repository renames the project, centralises
+configuration, documents every endpoint and module, and adds a specification.
+See <a href="https://github.com/chaudharyvivek1/web-studio/blob/main/NOTICE">NOTICE</a> for the details of what changed.</p>
+</article>
+    <footer class="foot">
+      <a href="https://github.com/chaudharyvivek1/web-studio/blob/main/README.md">Edit README.md on GitHub</a>
+      <span>·</span>
+      <a href="https://github.com/chaudharyvivek1/web-studio/tree/main/docs">All docs in the repository</a>
+    </footer>
+  </main>
+</div>
+<script src="site/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The crawl lifecycle · WebStudio</title>
+<meta name="description" content="A self-hostable studio for capturing complete websites — including JavaScript-rendered single-page apps and password-protected dashboards — then browsing the capture, auditing what was fetched, and exporting it as a standalone bundle." />
+<link rel="stylesheet" href="site/site.css" />
+<script>try{var t=localStorage.getItem('docs-theme');document.documentElement.dataset.theme=(t==='light'||(!t&&matchMedia('(prefers-color-scheme: light)').matches))?'light':'dark';}catch(e){}</script>
+</head>
+<body data-page="02-crawl-lifecycle">
+<header class="top">
+  <a class="brand" href="index.html"><span class="dot"></span>WebStudio</a>
+  <span class="tagline">Mirror a website, inspect it live, and hand someone a folder that runs offline with no dependencies.</span>
+  <input id="q" type="search" placeholder="Filter pages…" aria-label="Filter pages" />
+  <a class="gh" href="https://github.com/chaudharyvivek1/web-studio" target="_blank" rel="noreferrer">GitHub ↗</a>
+  <button id="theme" type="button" aria-label="Toggle light and dark theme">◐</button>
+</header>
+<div class="layout">
+  <nav class="side" id="side"><div class="group" data-group="Home">
+  <p class="group-title">Home</p>
+  <ul><li><a href="docs-index.html" data-slug="docs-index">All pages</a></li><li><a href="index.html" data-slug="index">WebStudio</a></li></ul>
+</div>
+<div class="group" data-group="docs">
+  <p class="group-title">Docs</p>
+  <ul><li><a href="01-architecture.html" data-slug="01-architecture">Architecture</a></li><li><a href="02-crawl-lifecycle.html" data-slug="02-crawl-lifecycle">The crawl lifecycle</a></li><li><a href="03-data-model.html" data-slug="03-data-model">Data model</a></li><li><a href="04-security.html" data-slug="04-security">Security model</a></li><li><a href="05-recreation-guide.html" data-slug="05-recreation-guide">Recreation guide</a></li><li><a href="06-project-structure.html" data-slug="06-project-structure">Project structure</a></li><li><a href="07-auth-emulation.html" data-slug="07-auth-emulation">Auth emulation — cloning the login and sign-up journey</a></li><li><a href="08-endpoint-discovery.html" data-slug="08-endpoint-discovery">Endpoint discovery</a></li><li><a href="09-agent-build-guide.html" data-slug="09-agent-build-guide">Build guide for an AI agent</a></li><li><a href="10-troubleshooting.html" data-slug="10-troubleshooting">Troubleshooting</a></li><li><a href="11-live-proxy.html" data-slug="11-live-proxy">Live proxy — rendering the real site</a></li><li><a href="12-deployment.html" data-slug="12-deployment">Deployment</a></li><li><a href="readme.html" data-slug="readme">WebStudio documentation</a></li></ul>
+</div>
+<div class="group" data-group="api">
+  <p class="group-title">api</p>
+  <ul><li><a href="api-01-post-api-mirror.html" data-slug="api-01-post-api-mirror">POST /api/mirror</a></li><li><a href="api-02-get-api-mirror-id-progress.html" data-slug="api-02-get-api-mirror-id-progress">GET /api/mirror/[id]/progress</a></li><li><a href="api-03-get-api-mirror-id-overview.html" data-slug="api-03-get-api-mirror-id-overview">GET /api/mirror/[id]/overview</a></li><li><a href="api-04-get-api-mirror-id-assets.html" data-slug="api-04-get-api-mirror-id-assets">GET /api/mirror/[id]/assets</a></li><li><a href="api-05-get-api-mirror-id-files.html" data-slug="api-05-get-api-mirror-id-files">GET /api/mirror/[id]/files</a></li><li><a href="api-06-get-api-mirror-id-logs.html" data-slug="api-06-get-api-mirror-id-logs">GET /api/mirror/[id]/logs</a></li><li><a href="api-07-get-api-mirror-id-manifest.html" data-slug="api-07-get-api-mirror-id-manifest">GET /api/mirror/[id]/manifest</a></li><li><a href="api-08-get-api-mirror-id-network.html" data-slug="api-08-get-api-mirror-id-network">GET /api/mirror/[id]/network</a></li><li><a href="api-09-get-api-mirror-id-health.html" data-slug="api-09-get-api-mirror-id-health">GET /api/mirror/[id]/health</a></li><li><a href="api-10-get-api-mirror-id-preview-path.html" data-slug="api-10-get-api-mirror-id-preview-path">GET /api/mirror/[id]/preview/[[...path]]</a></li><li><a href="api-11-post-api-mirror-id-pause.html" data-slug="api-11-post-api-mirror-id-pause">POST /api/mirror/[id]/pause</a></li><li><a href="api-12-post-api-mirror-id-resume.html" data-slug="api-12-post-api-mirror-id-resume">POST /api/mirror/[id]/resume</a></li><li><a href="api-13-post-api-mirror-id-cancel.html" data-slug="api-13-post-api-mirror-id-cancel">POST /api/mirror/[id]/cancel</a></li><li><a href="api-14-post-api-mirror-id-retry.html" data-slug="api-14-post-api-mirror-id-retry">POST /api/mirror/[id]/retry</a></li><li><a href="api-15-post-api-mirror-id-auth-login.html" data-slug="api-15-post-api-mirror-id-auth-login">POST /api/mirror/[id]/auth-login</a></li><li><a href="api-16-get-api-download-id.html" data-slug="api-16-get-api-download-id">GET /api/download/[id]</a></li><li><a href="api-17-post-api-mirror-auth.html" data-slug="api-17-post-api-mirror-auth">POST /api/mirror/auth</a></li><li><a href="api-18-post-api-auth-login.html" data-slug="api-18-post-api-auth-login">POST /api/auth/login</a></li><li><a href="api-19-api-auth-session.html" data-slug="api-19-api-auth-session">GET /api/auth/session · POST /api/auth/session</a></li><li><a href="api-20-api-auth-nextauth.html" data-slug="api-20-api-auth-nextauth">GET|POST /api/auth/[...nextauth]</a></li><li><a href="api-21-api-auth-profiles.html" data-slug="api-21-api-auth-profiles">GET /api/auth/profiles · POST /api/auth/profiles</a></li><li><a href="api-22-delete-api-auth-profiles-id.html" data-slug="api-22-delete-api-auth-profiles-id">DELETE /api/auth/profiles/[id]</a></li><li><a href="api-23-get-api-github-stars.html" data-slug="api-23-get-api-github-stars">GET /api/github-stars</a></li><li><a href="api-24-middleware-asset-rewrite.html" data-slug="api-24-middleware-asset-rewrite">middleware.ts — asset rewrite middleware</a></li><li><a href="api-25-get-api-mirror-id-auth-flow.html" data-slug="api-25-get-api-mirror-id-auth-flow">GET /api/mirror/[id]/auth-flow</a></li><li><a href="api-26-get-api-mirror-id-endpoints.html" data-slug="api-26-get-api-mirror-id-endpoints">GET /api/mirror/[id]/endpoints</a></li><li><a href="api-27-get-api-mirror-id-live-path.html" data-slug="api-27-get-api-mirror-id-live-path">GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS /api/mirror/[id]/live/[[...path]]</a></li><li><a href="api-28-post-api-auth-access.html" data-slug="api-28-post-api-auth-access">GET|POST|DELETE /api/auth/access</a></li><li><a href="api.html" data-slug="api">API reference</a></li></ul>
+</div></nav>
+  <main class="content">
+    <p class="crumbs"><a href="index.html">WebStudio</a> / docs</p>
+<article class="md"><h1>The crawl lifecycle</h1>
+<p>This is the end-to-end path a single capture takes. Every step names the file
+that implements it, so the document doubles as a reading guide.</p>
+<h2>0. The user pastes a URL</h2>
+<p><code>components/landing/URLInput.tsx</code> collects the address;
+<code>components/landing/CapturePresets.tsx</code> offers five presets
+(<code>quick</code>, <code>website</code>, <code>full</code>, <code>max_capture</code>, <code>authenticated</code>); the optional
+<code>components/capture/CaptureConfigDialog.tsx</code> exposes scope, depth, limits and
+per-asset capture rules. The landing page assembles a single JSON body.</p>
+<h2>1. Job creation — <code>POST /api/mirror</code></h2>
+<p>Twelve sequential validation steps (see <code>api/01-post-api-mirror.md</code>), then a
+strategy is chosen and the job is registered. The HTTP response is
+<code>{ &quot;id&quot;: &quot;…&quot; }</code> and arrives in milliseconds — nothing is awaited.</p>
+<h2>2. Discovery and fetch — the engine</h2>
+<p>Which engine runs depends on the strategy:</p>
+<ul>
+<li><strong>wget</strong> walks links itself, honouring <code>--domains</code>, <code>--no-parent</code> and
+<code>--page-requisites</code>, converting links as it goes. Progress is inferred from
+the log file and the growing directory.</li>
+<li><strong><code>CrawlEngine</code></strong> (<code>lib/crawler/engine.ts</code>) runs a real frontier:<ol>
+<li><code>lib/crawler/mode.ts</code> inspects the first response and decides
+<code>fast | balanced | browser | auto</code>.</li>
+<li><code>lib/crawler/discovery/</code> extracts candidates three ways — <code>html.ts</code>
+(links, scripts, styles, images), <code>css.ts</code> (<code>url()</code> and <code>@import</code>), and
+<code>sitemap.ts</code> (<code>/sitemap.xml</code>, <code>/robots.txt</code>).</li>
+<li><code>lib/crawler/scope.ts</code> filters candidates against <code>scopeConfig</code>
+(same host, same registrable domain, path prefix, depth).</li>
+<li><code>lib/crawler/visited.ts</code> deduplicates by normalised URL and by content
+hash.</li>
+<li><code>lib/crawler/queue.ts</code> and <code>lib/crawler/concurrency.ts</code> run a bounded
+worker pool with politeness delays.</li>
+<li><code>lib/crawler/retry.ts</code> applies exponential backoff on 5xx, 429 and
+network errors; <code>lib/crawler/redirects.ts</code> resolves chains;
+<code>lib/security/redirect-guard.ts</code> re-checks every hop for SSRF.</li>
+<li><code>lib/crawler/limits.ts</code> enforces <code>maxPages</code>, <code>maxAssets</code>, <code>maxSizeGb</code>
+and <code>maxDurationMin</code>, stopping cleanly rather than throwing.</li>
+</ol>
+</li>
+<li><strong><code>runAuthCrawler</code></strong> (<code>lib/authCrawler.ts</code>, the largest module at ~1.7k
+lines) drives Playwright: it logs in, waits for network idle, then walks the
+authenticated app, capturing rendered DOM rather than raw responses.</li>
+</ul>
+<h2>3. Storage</h2>
+<p><code>lib/processor/pipeline.ts</code> takes each response through:
+<code>classify.ts</code> (what kind of resource is this) → <code>hash.ts</code> (SHA-256) →
+<code>rewrite.ts</code> (make every URL in the document point at its local copy) →
+<code>lib/storage/local.ts</code> (write to disk under the resolved target directory).</p>
+<p><code>lib/resolveDir.ts</code> decides <em>where</em>: cached <code>resolvedDir</code> → exact hostname →
+<code>www.</code> variant → subdirectory containing <code>index.html</code> → largest-file-count
+heuristic. Every route goes through it, which is what keeps the six-tier
+preview route and the ZIP exporter pointing at the same tree.</p>
+<h2>4. Observation — the studio</h2>
+<p><code>app/mirror/[id]/page.tsx</code> mounts the studio. It opens one <code>EventSource</code> on
+<code>/api/mirror/[id]/progress</code> and renders stats and the log tail from those
+frames. The tab strip then polls the analysis endpoints:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>tab</th>
+<th>endpoint</th>
+<th>cadence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Dash</td>
+<td><code>/overview</code></td>
+<td>on mount, then on demand</td>
+</tr>
+<tr>
+<td>Pages</td>
+<td><code>/overview</code> (page list)</td>
+<td>on mount</td>
+</tr>
+<tr>
+<td>Assets</td>
+<td><code>/assets</code></td>
+<td>on mount</td>
+</tr>
+<tr>
+<td>Files</td>
+<td><code>/files</code></td>
+<td>on mount</td>
+</tr>
+<tr>
+<td>Health</td>
+<td><code>/health</code></td>
+<td>on mount</td>
+</tr>
+<tr>
+<td>Network</td>
+<td><code>/network</code></td>
+<td>on mount</td>
+</tr>
+<tr>
+<td>Logs</td>
+<td><code>/logs</code></td>
+<td>polled alongside SSE</td>
+</tr>
+</tbody></table></div>
+<p>The preview iframe points at <code>/api/mirror/[id]/preview/…</code>. Every sub-resource
+it requests is either served from disk or, if missing, fetched live and cached
+by the same route.</p>
+<h2>5. Completion</h2>
+<p>The job flips to <code>completed</code> when the log shows a completion marker or, for
+wget, when the process exits with files on disk. <code>lib/jobs/manifest.ts</code> writes
+<code>manifest.json</code> with per-resource records and a health score. From then on the
+analysis endpoints serve cached values and the preview route switches to
+<code>public, max-age=3600</code>.</p>
+<h2>6. Export — <code>GET /api/download/[id]</code></h2>
+<p><code>createCompleteRunnableBundle()</code> writes <code>server.js</code>, <code>serve.py</code>, <code>start.sh</code>,
+<code>start.bat</code> and a generated <code>README.md</code> into the mirror, then the tree is
+zipped (system <code>zip</code>, falling back to <code>archiver</code>) and streamed. The ZIP is kept
+on disk so repeat downloads are free.</p>
+<p>The bundle is the product&#39;s real output: a folder you can hand to someone who
+has Node or Python and nothing else.</p>
+<h2>Failure paths</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>failure</th>
+<th>what the user sees</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>DNS guard blocks the host</td>
+<td>403 at creation time, no job created</td>
+</tr>
+<tr>
+<td>Target returns nothing</td>
+<td>job <code>failed</code> with the wget exit code</td>
+</tr>
+<tr>
+<td>Crawl stalls</td>
+<td>wget killed at 20 minutes</td>
+</tr>
+<tr>
+<td>Page missing mid-preview</td>
+<td>live holding page (spinner) while downloading; on-demand fetch once complete</td>
+</tr>
+<tr>
+<td>Corrupt <code>index.html</code> captured</td>
+<td>detected as an ISP/Google 404 page and unlinked, then fallback tiers run</td>
+</tr>
+<tr>
+<td>Process restart</td>
+<td><code>ensureJobExists()</code> rehydrates from <code>job.json</code></td>
+</tr>
+</tbody></table></div>
+</article>
+    <footer class="foot">
+      <a href="https://github.com/chaudharyvivek1/web-studio/blob/main/docs/02-crawl-lifecycle.md">Edit docs/02-crawl-lifecycle.md on GitHub</a>
+      <span>·</span>
+      <a href="https://github.com/chaudharyvivek1/web-studio/tree/main/docs">All docs in the repository</a>
+    </footer>
+  </main>
+</div>
+<script src="site/site.js" defer></script>
+</body>
+</html>

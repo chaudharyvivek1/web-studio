@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GET /api/mirror/[id]/preview/[[...path]] · WebStudio</title>
+<meta name="description" content="A self-hostable studio for capturing complete websites — including JavaScript-rendered single-page apps and password-protected dashboards — then browsing the capture, auditing what was fetched, and exporting it as a standalone bundle." />
+<link rel="stylesheet" href="site/site.css" />
+<script>try{var t=localStorage.getItem('docs-theme');document.documentElement.dataset.theme=(t==='light'||(!t&&matchMedia('(prefers-color-scheme: light)').matches))?'light':'dark';}catch(e){}</script>
+</head>
+<body data-page="api-10-get-api-mirror-id-preview-path">
+<header class="top">
+  <a class="brand" href="index.html"><span class="dot"></span>WebStudio</a>
+  <span class="tagline">Mirror a website, inspect it live, and hand someone a folder that runs offline with no dependencies.</span>
+  <input id="q" type="search" placeholder="Filter pages…" aria-label="Filter pages" />
+  <a class="gh" href="https://github.com/chaudharyvivek1/web-studio" target="_blank" rel="noreferrer">GitHub ↗</a>
+  <button id="theme" type="button" aria-label="Toggle light and dark theme">◐</button>
+</header>
+<div class="layout">
+  <nav class="side" id="side"><div class="group" data-group="Home">
+  <p class="group-title">Home</p>
+  <ul><li><a href="docs-index.html" data-slug="docs-index">All pages</a></li><li><a href="index.html" data-slug="index">WebStudio</a></li></ul>
+</div>
+<div class="group" data-group="docs">
+  <p class="group-title">Docs</p>
+  <ul><li><a href="01-architecture.html" data-slug="01-architecture">Architecture</a></li><li><a href="02-crawl-lifecycle.html" data-slug="02-crawl-lifecycle">The crawl lifecycle</a></li><li><a href="03-data-model.html" data-slug="03-data-model">Data model</a></li><li><a href="04-security.html" data-slug="04-security">Security model</a></li><li><a href="05-recreation-guide.html" data-slug="05-recreation-guide">Recreation guide</a></li><li><a href="06-project-structure.html" data-slug="06-project-structure">Project structure</a></li><li><a href="07-auth-emulation.html" data-slug="07-auth-emulation">Auth emulation — cloning the login and sign-up journey</a></li><li><a href="08-endpoint-discovery.html" data-slug="08-endpoint-discovery">Endpoint discovery</a></li><li><a href="09-agent-build-guide.html" data-slug="09-agent-build-guide">Build guide for an AI agent</a></li><li><a href="10-troubleshooting.html" data-slug="10-troubleshooting">Troubleshooting</a></li><li><a href="11-live-proxy.html" data-slug="11-live-proxy">Live proxy — rendering the real site</a></li><li><a href="12-deployment.html" data-slug="12-deployment">Deployment</a></li><li><a href="readme.html" data-slug="readme">WebStudio documentation</a></li></ul>
+</div>
+<div class="group" data-group="api">
+  <p class="group-title">api</p>
+  <ul><li><a href="api-01-post-api-mirror.html" data-slug="api-01-post-api-mirror">POST /api/mirror</a></li><li><a href="api-02-get-api-mirror-id-progress.html" data-slug="api-02-get-api-mirror-id-progress">GET /api/mirror/[id]/progress</a></li><li><a href="api-03-get-api-mirror-id-overview.html" data-slug="api-03-get-api-mirror-id-overview">GET /api/mirror/[id]/overview</a></li><li><a href="api-04-get-api-mirror-id-assets.html" data-slug="api-04-get-api-mirror-id-assets">GET /api/mirror/[id]/assets</a></li><li><a href="api-05-get-api-mirror-id-files.html" data-slug="api-05-get-api-mirror-id-files">GET /api/mirror/[id]/files</a></li><li><a href="api-06-get-api-mirror-id-logs.html" data-slug="api-06-get-api-mirror-id-logs">GET /api/mirror/[id]/logs</a></li><li><a href="api-07-get-api-mirror-id-manifest.html" data-slug="api-07-get-api-mirror-id-manifest">GET /api/mirror/[id]/manifest</a></li><li><a href="api-08-get-api-mirror-id-network.html" data-slug="api-08-get-api-mirror-id-network">GET /api/mirror/[id]/network</a></li><li><a href="api-09-get-api-mirror-id-health.html" data-slug="api-09-get-api-mirror-id-health">GET /api/mirror/[id]/health</a></li><li><a href="api-10-get-api-mirror-id-preview-path.html" data-slug="api-10-get-api-mirror-id-preview-path">GET /api/mirror/[id]/preview/[[...path]]</a></li><li><a href="api-11-post-api-mirror-id-pause.html" data-slug="api-11-post-api-mirror-id-pause">POST /api/mirror/[id]/pause</a></li><li><a href="api-12-post-api-mirror-id-resume.html" data-slug="api-12-post-api-mirror-id-resume">POST /api/mirror/[id]/resume</a></li><li><a href="api-13-post-api-mirror-id-cancel.html" data-slug="api-13-post-api-mirror-id-cancel">POST /api/mirror/[id]/cancel</a></li><li><a href="api-14-post-api-mirror-id-retry.html" data-slug="api-14-post-api-mirror-id-retry">POST /api/mirror/[id]/retry</a></li><li><a href="api-15-post-api-mirror-id-auth-login.html" data-slug="api-15-post-api-mirror-id-auth-login">POST /api/mirror/[id]/auth-login</a></li><li><a href="api-16-get-api-download-id.html" data-slug="api-16-get-api-download-id">GET /api/download/[id]</a></li><li><a href="api-17-post-api-mirror-auth.html" data-slug="api-17-post-api-mirror-auth">POST /api/mirror/auth</a></li><li><a href="api-18-post-api-auth-login.html" data-slug="api-18-post-api-auth-login">POST /api/auth/login</a></li><li><a href="api-19-api-auth-session.html" data-slug="api-19-api-auth-session">GET /api/auth/session · POST /api/auth/session</a></li><li><a href="api-20-api-auth-nextauth.html" data-slug="api-20-api-auth-nextauth">GET|POST /api/auth/[...nextauth]</a></li><li><a href="api-21-api-auth-profiles.html" data-slug="api-21-api-auth-profiles">GET /api/auth/profiles · POST /api/auth/profiles</a></li><li><a href="api-22-delete-api-auth-profiles-id.html" data-slug="api-22-delete-api-auth-profiles-id">DELETE /api/auth/profiles/[id]</a></li><li><a href="api-23-get-api-github-stars.html" data-slug="api-23-get-api-github-stars">GET /api/github-stars</a></li><li><a href="api-24-middleware-asset-rewrite.html" data-slug="api-24-middleware-asset-rewrite">middleware.ts — asset rewrite middleware</a></li><li><a href="api-25-get-api-mirror-id-auth-flow.html" data-slug="api-25-get-api-mirror-id-auth-flow">GET /api/mirror/[id]/auth-flow</a></li><li><a href="api-26-get-api-mirror-id-endpoints.html" data-slug="api-26-get-api-mirror-id-endpoints">GET /api/mirror/[id]/endpoints</a></li><li><a href="api-27-get-api-mirror-id-live-path.html" data-slug="api-27-get-api-mirror-id-live-path">GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS /api/mirror/[id]/live/[[...path]]</a></li><li><a href="api-28-post-api-auth-access.html" data-slug="api-28-post-api-auth-access">GET|POST|DELETE /api/auth/access</a></li><li><a href="api.html" data-slug="api">API reference</a></li></ul>
+</div></nav>
+  <main class="content">
+    <p class="crumbs"><a href="index.html">WebStudio</a> / api</p>
+<article class="md"><h1><code>GET /api/mirror/[id]/preview/[[...path]]</code></h1>
+<blockquote>
+<p><strong>Source:</strong> <code>app/api/mirror/[id]/preview/[[...path]]/route.ts</code> · <strong>Runtime:</strong> Node.js
+<strong>Auth:</strong> none · <strong>Size:</strong> ~760 lines, the most complex route in the app</p>
+</blockquote>
+<h2>Purpose</h2>
+<p>Serves a captured file for the sandboxed iframe — and is the reason the mirror
+&quot;just works&quot; offline. Optional catch-all, so both <code>/preview</code> and
+<code>/preview/a/b/c.html</code> are valid; <code>/preview</code> defaults to <code>index.html</code>.</p>
+<h2>Request</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>location</th>
+<th>name</th>
+<th>type</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>path</td>
+<td><code>id</code></td>
+<td><code>string</code></td>
+<td>Job id</td>
+</tr>
+<tr>
+<td>path</td>
+<td><code>path[]</code></td>
+<td><code>string[]</code></td>
+<td>Optional path segments relative to the mirror root</td>
+</tr>
+<tr>
+<td>query</td>
+<td><code>download</code></td>
+<td><code>&#39;true&#39;</code></td>
+<td>Send as attachment instead of inline</td>
+</tr>
+</tbody></table></div>
+<h2>File resolution — six tiers</h2>
+<p><code>resolveFileOrDirectoryIndex(p)</code> first tries, for any candidate path:
+exact file → <code>index.html</code> inside a directory → <code>p + &#39;.html&#39;</code> → <code>p + &#39;.htm&#39;</code> →
+a sibling whose name matches after stripping <code>?</code>, <code>%3F</code> and <code>@</code> suffixes
+(which is how wget-encoded query-string filenames are recovered).</p>
+<p>The route then applies, in order:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>tier</th>
+<th>strategy</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>Direct resolution of <code>&lt;targetDir&gt;/&lt;segments&gt;</code></td>
+</tr>
+<tr>
+<td>1</td>
+<td><strong>Corrupt-entry guard</strong> — if <code>index.html</code> looks like a Google/ISP 404 page (<code>&lt;title&gt;Error 404</code>, <code>404. That&#39;s an error</code>, <code>robot.png</code>, <code>af-error-container</code>) it is marked not-found and <strong>unlinked</strong> from <code>targetDir</code>, <code>baseDir</code> and root.</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>manifest.json</code> first HTML resource → <code>&lt;base&gt;/pages</code> → recursive first-HTML in <code>&lt;base&gt;</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>&lt;base&gt;/pages/&lt;segments&gt;</code> then <code>&lt;base&gt;/assets/&lt;segments&gt;</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Scan every immediate subdirectory of <code>&lt;base&gt;</code>, sorted so the subdirectory matching the job hostname is tried first (handles multi-host crawls)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Filename-only recursive search for static extensions (<code>.js .css .woff2 .woff .ttf .png .jpg .jpeg .svg .json .webp .ico</code>)</td>
+</tr>
+<tr>
+<td>5b</td>
+<td><strong>Next.js image optimiser</strong> — for <code>_next/image</code>, <code>image</code>, <code>opengraph-image</code>, <code>twitter-image</code>, read <code>?url=</code>/<code>?src=</code>/<code>?img=</code> and <code>?w=</code>/<code>?width=</code>, then try <code>&lt;base&gt;_w&lt;width&gt;.{png,webp}</code>, the bare filename, and same-stem variants; also prefix-match against <code>&lt;base&gt;/assets/images</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>SPA fallback</strong> — for extensionless/<code>.html</code> navigation requests, serve <code>targetDir/index.html</code> → <code>baseDir/index.html</code> → first HTML found anywhere</td>
+</tr>
+</tbody></table></div>
+<h2>Security</h2>
+<p>After resolution:</p>
+<pre><code class="language-ts">if (!path.resolve(filePath).startsWith(path.resolve(baseDir))) {
+  return new Response(&#39;Forbidden: Path traversal detected&#39;, { status: 403 });
+}
+</code></pre>
+<p><code>X-Frame-Options: ALLOWALL</code> and
+<code>Content-Security-Policy: frame-ancestors *</code> are set because the content is
+<em>meant</em> to be framed.</p>
+<h2>On-demand behaviour when nothing is found</h2>
+<ol>
+<li><strong>Entry-page fetch</strong> — for the root request, <code>job.url</code>,
+<code>https://&lt;hostname&gt;/</code> and <code>https://www.&lt;hostname&gt;/</code> are fetched live and
+written to <code>index.html</code>, unless the response looks like a 404 or is under
+500 characters.</li>
+<li><strong>Live holding page</strong> — while <code>status === &#39;downloading&#39;</code>, a styled
+dark holding page with <code>&lt;meta http-equiv=&quot;refresh&quot; content=&quot;2&quot;&gt;</code> is served
+instead of a 404, so the iframe shows a spinner and self-heals.</li>
+<li><strong>On-demand asset proxy</strong> — for static extensions, the missing file is
+fetched from <code>https://&lt;hostname&gt;/&lt;segments&gt;</code> and cached into <code>targetDir</code>.
+(<code>demos.pixinvent.com</code> is special-cased as the remote host.)</li>
+</ol>
+<h2>HTML post-processing</h2>
+<p>For <code>.html</code>/<code>.htm</code> responses the body is rewritten before serving:</p>
+<ul>
+<li><code>&lt;head&gt;</code> gets an injected script that:<ul>
+<li>seeds <code>__Secure-next-auth.session-token</code> and
+<code>next-auth.session-token</code> cookies plus <code>userData</code> / <code>accessToken</code> in
+<code>localStorage</code>;</li>
+<li>patches <code>window.fetch</code> to answer <code>/api/auth/session</code> locally;</li>
+<li>neutralises <code>history.pushState</code> / <code>replaceState</code> calls that target
+<code>/login</code> or <code>/signin</code> on non-auth pages;</li>
+<li>intercepts <code>submit</code> events and login-button clicks, synthesising a
+session and posting <code>{type:&#39;webstudio:login_submit&#39;, id, email, targetPage}</code>
+to the parent frame.</li>
+</ul>
+</li>
+<li><code>loading=&quot;lazy&quot;</code> is rewritten to <code>loading=&quot;eager&quot;</code> so assets load without
+scrolling.</li>
+</ul>
+<h2>Response headers</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>header</th>
+<th>value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Content-Type</code></td>
+<td>explicit <code>MIME_OVERRIDES</code> table first, then <code>mime-types</code></td>
+</tr>
+<tr>
+<td><code>Content-Length</code></td>
+<td>buffer length</td>
+</tr>
+<tr>
+<td><code>X-Frame-Options</code></td>
+<td><code>ALLOWALL</code></td>
+</tr>
+<tr>
+<td><code>Content-Security-Policy</code></td>
+<td><code>frame-ancestors *</code></td>
+</tr>
+<tr>
+<td><code>Access-Control-Allow-Origin</code></td>
+<td><code>*</code></td>
+</tr>
+<tr>
+<td><code>Set-Cookie</code></td>
+<td><code>webstudio_preview_id=&lt;id&gt;; Path=/; SameSite=Lax</code></td>
+</tr>
+<tr>
+<td><code>Cache-Control</code></td>
+<td><code>no-store</code> while downloading; <code>public, max-age=3600, must-revalidate</code> when completed</td>
+</tr>
+</tbody></table></div>
+<p>The MIME override table exists because Node&#39;s <code>mime-types</code> gets <code>.mjs</code>,
+<code>.woff2</code> and <code>.webp</code> wrong in ways that break ES-module and font loading.</p>
+<h2>Errors</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>status</th>
+<th>body</th>
+<th>when</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>404</td>
+<td><code>Job not found</code></td>
+<td>unknown id</td>
+</tr>
+<tr>
+<td>404</td>
+<td><code>Download files not found</code></td>
+<td>target directory absent</td>
+</tr>
+<tr>
+<td>403</td>
+<td><code>Forbidden: Path traversal detected</code></td>
+<td>resolved path escapes the base</td>
+</tr>
+<tr>
+<td>500</td>
+<td><code>&lt;message&gt;</code></td>
+<td>unhandled exception</td>
+</tr>
+</tbody></table></div>
+<h2>Reimplementation notes</h2>
+<ul>
+<li>Order is load-bearing: the SPA fallback must come <em>after</em> the static-asset
+search, or a missing chunk would be answered with <code>index.html</code> and the
+browser would try to parse HTML as JavaScript.</li>
+<li>The corrupt-entry unlink is destructive on purpose — it prevents a bad
+<code>index.html</code> from permanently shadowing a good one.</li>
+</ul>
+</article>
+    <footer class="foot">
+      <a href="https://github.com/chaudharyvivek1/web-studio/blob/main/docs/api/10-get-api-mirror-id-preview-path.md">Edit docs/api/10-get-api-mirror-id-preview-path.md on GitHub</a>
+      <span>·</span>
+      <a href="https://github.com/chaudharyvivek1/web-studio/tree/main/docs">All docs in the repository</a>
+    </footer>
+  </main>
+</div>
+<script src="site/site.js" defer></script>
+</body>
+</html>

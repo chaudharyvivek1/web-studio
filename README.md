@@ -1,5 +1,7 @@
 # WebStudio
 
+**Docs site:** <https://chaudharyvivek1.github.io/web-studio/> — every markdown file in this repository, rendered as a website (`docs/`).
+
 **Mirror a website, inspect it live, and hand someone a folder that runs
 offline with no dependencies.**
 
